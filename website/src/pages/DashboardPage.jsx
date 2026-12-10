@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import BusinessContextCard from '../components/BusinessContextCard';
 import KpiCard from '../components/KpiCard';
 import TickerCard from '../components/TickerCard';
 import ChartPanel from '../components/ChartPanel';
@@ -20,6 +21,8 @@ export default function DashboardPage({ onNavigate, supplyPlan = 'All' }) {
 
   return (
     <>
+      <BusinessContextCard onNavigate={onNavigate} />
+
       {/* 3-Card KPI Metric Grid */}
       <div className="rx-grid-3">
         <KpiCard
