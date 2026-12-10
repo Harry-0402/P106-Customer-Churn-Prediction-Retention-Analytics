@@ -326,11 +326,11 @@ export default function PredictionPage() {
             </div>
           </div>
 
-          <div style={{ background: 'linear-gradient(150deg, #062312 0%, #14532d 100%)', borderRadius: 'var(--radius-md)', padding: '1.2rem', color: '#ffffff' }}>
-            <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--brand-mint)', marginBottom: '0.35rem' }}>
+          <div style={{ background: 'var(--bg-dark)', border: '1px solid var(--border-dark)', borderRadius: 'var(--radius-md)', padding: '1.2rem', color: 'var(--text-on-dark)' }}>
+            <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--brand-tertiary)', marginBottom: '0.35rem' }}>
               Recommended Action to Keep Customer
             </div>
-            <p style={{ fontSize: '0.83rem', color: 'rgba(255,255,255,0.9)', lineHeight: 1.55, margin: 0 }}>
+            <p style={{ fontSize: '0.83rem', color: 'var(--text-on-dark-muted)', lineHeight: 1.55, margin: 0 }}>
               {result.recommendation}
             </p>
           </div>

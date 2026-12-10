@@ -10,18 +10,18 @@ export default function AnalyticsPage({ supplyPlan = 'All' }) {
   const contractChartInstanceRef = useRef(null);
 
   useEffect(() => {
-    Chart.defaults.font.family = "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif";
-    Chart.defaults.color = '#47584f';
-    Chart.defaults.borderColor = 'rgba(15, 31, 23, 0.06)';
-    Chart.defaults.plugins.tooltip.backgroundColor = '#0b3b24';
-    Chart.defaults.plugins.tooltip.titleColor = '#ffffff';
-    Chart.defaults.plugins.tooltip.bodyColor = '#e2ece5';
-    Chart.defaults.plugins.tooltip.borderColor = '#4ade80';
+    Chart.defaults.font.family = "'Poppins', -apple-system, BlinkMacSystemFont, sans-serif";
+    Chart.defaults.color = '#554C42';
+    Chart.defaults.borderColor = 'rgba(44, 38, 33, 0.08)';
+    Chart.defaults.plugins.tooltip.backgroundColor = '#211D19';
+    Chart.defaults.plugins.tooltip.titleColor = '#FAF6F0';
+    Chart.defaults.plugins.tooltip.bodyColor = '#EFE2D0';
+    Chart.defaults.plugins.tooltip.borderColor = '#A36B40';
     Chart.defaults.plugins.tooltip.borderWidth = 1;
     Chart.defaults.plugins.tooltip.padding = 12;
     Chart.defaults.plugins.tooltip.cornerRadius = 8;
     Chart.defaults.plugins.legend.labels.usePointStyle = true;
-    Chart.defaults.plugins.legend.labels.color = '#0f1f17';
+    Chart.defaults.plugins.legend.labels.color = '#2C2621';
     Chart.defaults.plugins.legend.labels.font = { weight: '600' };
 
     const distChart = new Chart(distCanvasRef.current, {
@@ -31,9 +31,9 @@ export default function AnalyticsPage({ supplyPlan = 'All' }) {
         datasets: [
           {
             data: [5174, 1869],
-            backgroundColor: ['#14532d', '#e11d48'],
+            backgroundColor: ['#77734B', '#A36B40'],
             borderWidth: 3,
-            borderColor: '#ffffff',
+            borderColor: '#FAF6F0',
             hoverOffset: 6,
           },
         ],
@@ -65,13 +65,13 @@ export default function AnalyticsPage({ supplyPlan = 'All' }) {
           {
             label: 'Attrition Rate (%)',
             data: [47.4, 28.7, 21.6, 19.0, 14.4, 6.6],
-            borderColor: '#e11d48',
-            backgroundColor: 'rgba(225, 29, 72, 0.08)',
+            borderColor: '#A36B40',
+            backgroundColor: 'rgba(163, 107, 64, 0.14)',
             borderWidth: 3,
             fill: true,
             tension: 0.35,
-            pointBackgroundColor: '#e11d48',
-            pointBorderColor: '#ffffff',
+            pointBackgroundColor: '#A36B40',
+            pointBorderColor: '#FAF6F0',
             pointBorderWidth: 2,
             pointRadius: 5,
             pointHoverRadius: 7,
@@ -100,7 +100,7 @@ export default function AnalyticsPage({ supplyPlan = 'All' }) {
           {
             label: 'Churn Rate (%)',
             data: [45.3, 19.1, 16.7, 15.2],
-            backgroundColor: ['#e11d48', '#d97706', '#14532d', '#059669'],
+            backgroundColor: ['#B91C1C', '#A36B40', '#77734B', '#5D6E3E'],
             borderRadius: 6,
           },
         ],
@@ -151,8 +151,8 @@ export default function AnalyticsPage({ supplyPlan = 'All' }) {
       data: {
         labels,
         datasets: [
-          { label: 'Retained Accounts', data: retained, backgroundColor: '#14532d', borderRadius: 6 },
-          { label: 'Churned Accounts', data: churned, backgroundColor: '#e11d48', borderRadius: 6 },
+          { label: 'Retained Accounts', data: retained, backgroundColor: '#77734B', borderRadius: 6 },
+          { label: 'Churned Accounts', data: churned, backgroundColor: '#A36B40', borderRadius: 6 },
         ],
       },
       options: {

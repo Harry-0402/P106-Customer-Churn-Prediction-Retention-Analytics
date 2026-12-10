@@ -4,40 +4,47 @@
    ========================================================================== */
 
 :root {
-  --bg-canvas: #f5f7f5;
-  --bg-surface: #ffffff;
-  --bg-subtle: #f0f4f1;
-  --bg-elevated: #fbfdfb;
+  --bg-canvas: #F7EEDB;
+  --bg-surface: #FAF6F0;
+  --bg-subtle: #EFE2D0;
+  --bg-elevated: #FFFFFF;
+  --bg-dark: #211D19;
+  --bg-dark-card: #2C2621;
 
-  --brand-forest: #0b3b24;
-  --brand-primary: #14532d;
-  --brand-emerald: #10b981;
-  --brand-mint: #4ade80;
-  --brand-mint-soft: #ecfdf5;
+  --brand-forest: #211D19;
+  --brand-primary: #A36B40;
+  --brand-secondary: #77734B;
+  --brand-tertiary: #C6A18D;
+  --brand-emerald: #22C55E;
+  --brand-mint: #A36B40;
+  --brand-mint-soft: #EFE2D0;
 
-  --text-primary: #0f1f17;
-  --text-secondary: #47584f;
-  --text-muted: #6b7c73;
+  --text-primary: #2C2621;
+  --text-secondary: #554C42;
+  --text-muted: #7A7067;
+  --text-on-dark: #FAF6F0;
+  --text-on-dark-muted: #A89D8F;
 
-  --border-hairline: #e2e8e4;
-  --border-strong: #cbd5cf;
+  --border-hairline: #DFD7CB;
+  --border-strong: #C9BFAE;
+  --border-dark: #3D352E;
 
-  --risk-high: #e11d48;
-  --risk-high-bg: #fff1f2;
-  --risk-high-border: #fecdd3;
+  --risk-high: #B91C1C;
+  --risk-high-bg: #FEF2F2;
+  --risk-high-border: #FECACA;
 
-  --risk-med: #d97706;
-  --risk-med-bg: #fffbeb;
-  --risk-med-border: #fde68a;
+  --risk-med: #A36B40;
+  --risk-med-bg: #FDF6EE;
+  --risk-med-border: #E8D2BE;
 
-  --risk-low: #059669;
-  --risk-low-bg: #ecfdf5;
-  --risk-low-border: #a7f3d0;
+  --risk-low: #5D6E3E;
+  --risk-low-bg: #F3F5EE;
+  --risk-low-border: #D4DCC4;
 
-  --info-bg: #f1f5f9;
-  --info-text: #334155;
+  --info-bg: #EFE2D0;
+  --info-text: #554C42;
 
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   --radius-sm: 8px;
@@ -123,8 +130,8 @@ select {
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--brand-forest) 0%, var(--brand-primary) 100%);
-  color: #ffffff;
+  background: linear-gradient(135deg, var(--bg-dark) 0%, var(--brand-primary) 100%);
+  color: var(--text-on-dark);
   font-weight: 800;
   font-size: 0.95rem;
   letter-spacing: -0.03em;
@@ -132,7 +139,7 @@ select {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(20, 83, 45, 0.25);
+  box-shadow: 0 2px 8px rgba(44, 38, 33, 0.22);
 }
 
 .rx-brand-text {
@@ -221,8 +228,9 @@ select {
   margin-top: 0.75rem;
   padding: 1rem;
   border-radius: var(--radius-lg);
-  background: linear-gradient(155deg, #062312 0%, #14532d 100%);
-  color: #ffffff;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-dark);
+  color: var(--text-on-dark);
 }
 
 /* Custom Supply Plan Dropdown */
@@ -344,14 +352,14 @@ select {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--brand-mint);
+  color: var(--brand-tertiary);
   margin-bottom: 0.35rem;
 }
 
 .rx-sidebar-footer-desc {
   font-size: 0.78rem;
   line-height: 1.45;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--text-on-dark-muted);
   margin: 0 0 0.85rem;
 }
 
@@ -360,8 +368,8 @@ select {
   padding: 0.55rem 0.75rem;
   border-radius: var(--radius-sm);
   border: none;
-  background: var(--brand-mint);
-  color: #062312;
+  background: var(--brand-primary);
+  color: #FFFFFF;
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
@@ -401,8 +409,8 @@ select {
    ========================================================================== */
 
 .rx-context-banner {
-  background: linear-gradient(135deg, #f3fcf6 0%, #ffffff 55%, #f0fdf4 100%);
-  border: 1px solid #bbf7d0;
+  background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-elevated) 55%, var(--bg-subtle) 100%);
+  border: 1px solid var(--border-hairline);
   border-radius: var(--radius-xl);
   padding: 1.35rem 1.5rem;
   display: flex;
@@ -432,9 +440,9 @@ select {
   gap: 0.4rem;
   padding: 0.32rem 0.75rem;
   border-radius: var(--radius-pill);
-  background: #dcfce7;
-  border: 1px solid #86efac;
-  color: #166534;
+  background: rgba(163, 107, 64, 0.12);
+  border: 1px solid rgba(163, 107, 64, 0.28);
+  color: var(--brand-primary);
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -457,8 +465,8 @@ select {
   padding: 0.48rem 0.95rem;
   border-radius: var(--radius-pill);
   border: none;
-  background: #0f1f17;
-  color: #ffffff;
+  background: var(--bg-dark);
+  color: var(--text-on-dark);
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
@@ -466,14 +474,14 @@ select {
 }
 
 .rx-context-btn-dark:hover {
-  background: var(--brand-forest);
+  background: var(--brand-primary);
 }
 
 .rx-context-btn-light {
   padding: 0.48rem 0.95rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-hairline);
-  background: #ffffff;
+  background: var(--bg-elevated);
   color: var(--text-primary);
   font-size: 0.78rem;
   font-weight: 700;
@@ -487,7 +495,7 @@ select {
 }
 
 .rx-context-box {
-  background: rgba(248, 250, 249, 0.92);
+  background: var(--bg-elevated);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-lg);
   padding: 1.15rem 1.25rem;
@@ -600,12 +608,12 @@ select {
 }
 
 .rx-btn-primary {
-  background: var(--brand-forest);
+  background: var(--brand-primary);
   color: #ffffff;
 }
 
 .rx-btn-primary:hover {
-  background: var(--brand-primary);
+  background: var(--bg-dark);
 }
 
 .rx-btn-mint {
@@ -1044,7 +1052,7 @@ select {
 }
 
 .rx-table tbody tr:hover {
-  background: #f9fbf9;
+  background: var(--bg-subtle);
 }
 
 .rx-pagination {
@@ -1106,7 +1114,7 @@ select {
 
 .rx-milestone.highlight {
   border: 1.5px solid var(--brand-primary);
-  background: #f7fbf8;
+  background: var(--bg-elevated);
 }
 
 .rx-year-badge {
@@ -1140,8 +1148,8 @@ select {
 }
 
 .rx-lens-box.focus {
-  border-color: var(--risk-low-border);
-  background: #f6fef9;
+  border-color: var(--brand-tertiary);
+  background: var(--bg-subtle);
 }
 
 /* Mobile Bottom Nav (Hidden on Desktop) */
@@ -1213,7 +1221,7 @@ select {
     right: 0;
     bottom: 0;
     height: var(--mobile-nav-h);
-    background: rgba(255, 255, 255, 0.96);
+    background: rgba(250, 246, 240, 0.96);
     backdrop-filter: blur(12px);
     border-top: 1px solid var(--border-hairline);
     display: grid;
