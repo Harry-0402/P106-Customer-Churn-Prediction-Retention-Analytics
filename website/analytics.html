@@ -126,10 +126,10 @@
         <div class="welcome-hero-card">
           <div class="welcome-hero-left">
             <h1 class="welcome-hero-title">
-              Churn Drivers & Cohort Analysis
+              Why Customers Leave &amp; Group Trends
             </h1>
             <p class="welcome-hero-subtitle">
-              Multi-variable feature correlation, contract sensitivity, and subscriber attrition patterns across customer segments.
+              See which supply plans, billing habits, and time periods cause customers to stop ordering.
             </p>
           </div>
 
@@ -149,13 +149,13 @@
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
             </svg>
-            <span>Contract:</span>
+            <span>Supply Plan:</span>
           </label>
           <select id="contractFilterSelect" class="contract-filter-select" onchange="updateContractFilter(this.value)">
-            <option value="All">All Contracts</option>
-            <option value="Month-to-month">Month-to-Month</option>
-            <option value="One year">One Year</option>
-            <option value="Two year">Two Year</option>
+            <option value="All">All Supply Plans</option>
+            <option value="Month-to-month">Month-to-Month (No Lock-In)</option>
+            <option value="One year">1-Year Supply Plan</option>
+            <option value="Two year">2-Year Supply Plan</option>
           </select>
         </div>
 
@@ -166,10 +166,10 @@
           <div class="chart-panel-card">
             <div class="chart-panel-header">
               <div>
-                <div class="chart-panel-title">Portfolio Attrition Ratio</div>
-                <div class="chart-panel-sub">Retained vs. discontinued subscriber records</div>
+                <div class="chart-panel-title">Stayed vs. Left</div>
+                <div class="chart-panel-sub">How many customers stayed vs. stopped ordering</div>
               </div>
-              <span class="badge-neon badge-neon-purple">7,043 Accounts</span>
+              <span class="badge-neon badge-neon-purple">7,043 Customers</span>
             </div>
             <div style="position: relative; height: 260px;">
               <canvas id="churnDistributionChart"></canvas>
@@ -180,8 +180,8 @@
           <div class="chart-panel-card">
             <div class="chart-panel-header">
               <div>
-                <div class="chart-panel-title">Attrition by Contract Commitment</div>
-                <div class="chart-panel-sub">Comparing churn volumes across contract categories</div>
+                <div class="chart-panel-title">Drop-Off by Supply Plan</div>
+                <div class="chart-panel-sub">Comparing monthly buyers vs. 1-year and 2-year plans</div>
               </div>
               <span class="badge-neon badge-neon-rose">42.7% Month-to-month</span>
             </div>
@@ -194,10 +194,10 @@
           <div class="chart-panel-card">
             <div class="chart-panel-header">
               <div>
-                <div class="chart-panel-title">Tenure Drop-Off Curve</div>
-                <div class="chart-panel-sub">Attrition probability decay across account lifecycle</div>
+                <div class="chart-panel-title">When Customers Leave Over Time</div>
+                <div class="chart-panel-sub">How the risk of leaving drops the longer a customer stays</div>
               </div>
-              <span class="badge-neon badge-neon-rose">Year-1 Cliff</span>
+              <span class="badge-neon badge-neon-rose">Year-1 Drop-Off</span>
             </div>
             <div style="position: relative; height: 260px;">
               <canvas id="tenureCohortChart"></canvas>
@@ -208,8 +208,8 @@
           <div class="chart-panel-card">
             <div class="chart-panel-header">
               <div>
-                <div class="chart-panel-title">Attrition by Payment Mechanism</div>
-                <div class="chart-panel-sub">Electronic check manual billing vs automated billing</div>
+                <div class="chart-panel-title">Drop-Off by Payment Method</div>
+                <div class="chart-panel-sub">Manual electronic check vs. automatic card or bank payments</div>
               </div>
               <span class="badge-neon badge-neon-amber">45.3% E-Check Rate</span>
             </div>
@@ -224,8 +224,8 @@
         <div class="chart-panel-card" style="margin-bottom: 2rem;">
           <div class="chart-panel-header">
             <div>
-              <div class="chart-panel-title">Supervised ML Algorithmic Benchmarks</div>
-              <div class="chart-panel-sub">Evaluated on 20% holdout test set (1,409 customer records)</div>
+              <div class="chart-panel-title">Prediction Model Comparison</div>
+              <div class="chart-panel-sub">Tested on 1,409 customer records (20% test split)</div>
             </div>
             <span class="badge-neon badge-neon-emerald">Validated Champions</span>
           </div>

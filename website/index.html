@@ -151,13 +151,13 @@
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
             </svg>
-            <span>Contract:</span>
+            <span>Supply Plan:</span>
           </label>
           <select id="contractFilterSelect" class="contract-filter-select" onchange="updateContractFilter(this.value)">
-            <option value="All">All Contracts</option>
-            <option value="Month-to-month">Month-to-Month</option>
-            <option value="One year">One Year</option>
-            <option value="Two year">Two Year</option>
+            <option value="All">All Supply Plans</option>
+            <option value="Month-to-month">Month-to-Month (No Lock-In)</option>
+            <option value="One year">1-Year Supply Plan</option>
+            <option value="Two year">2-Year Supply Plan</option>
           </select>
         </div>
 
@@ -184,7 +184,7 @@
                 <span class="asset-status-pill rose" id="kpi1Pill">1,869 Lost</span>
               </div>
               <div class="asset-card-subdesc" id="kpi1Sub">
-                Portfolio baseline: 5,174 retained vs 1,869 churned
+                5,174 customers stayed, 1,869 left
               </div>
             </div>
 
@@ -220,7 +220,7 @@
                 <span class="asset-status-pill amber" id="kpi2Pill">High Risk</span>
               </div>
               <div class="asset-card-subdesc" id="kpi2Sub">
-                Monthly recurring subscription revenue exposed to attrition
+                Monthly sales at risk from customers who might leave
               </div>
             </div>
 
@@ -256,7 +256,7 @@
                 <span class="asset-status-pill rose" id="kpi3Pill">1,037 Left</span>
               </div>
               <div class="asset-card-subdesc" id="kpi3Sub">
-                Critical drop-off window before long-term loyalty stabilization
+                Most customers who leave do so in their first 12 months
               </div>
             </div>
 
@@ -285,7 +285,7 @@
               </div>
 
               <div class="featured-subtext">
-                Identify at-risk customers and save up to <strong>₹4,17,392/yr</strong> in recurring subscription revenue.
+                Spot at-risk customers early and save up to <strong>₹4,17,392/yr</strong> in recurring sales.
               </div>
             </div>
 
@@ -434,7 +434,7 @@
                 <span class="ticker-mini-badge" id="kpiBottom1Badge">0–12m</span>
               </div>
               <div class="ticker-big-val" id="kpiBottom1Val" style="color: var(--accent-rose);">47.44%</div>
-              <div class="ticker-subtext" id="kpiBottom1Sub">1,037 churned of 2,186 early accounts</div>
+              <div class="ticker-subtext" id="kpiBottom1Sub">1,037 of 2,186 new customers left</div>
             </div>
 
             <div class="ticker-box" id="tickerBox2" onclick="inspectBottomKpi(2)" title="Click to inspect Payment Method risk">
@@ -448,7 +448,7 @@
                 <span class="ticker-mini-badge" id="kpiBottom2Badge">E-Check</span>
               </div>
               <div class="ticker-big-val" id="kpiBottom2Val" style="color: var(--accent-amber);">45.29%</div>
-              <div class="ticker-subtext" id="kpiBottom2Sub">Electronic check churn vs 15.2% on card</div>
+              <div class="ticker-subtext" id="kpiBottom2Sub">Manual e-check vs 15.2% on auto-card</div>
             </div>
 
             <div class="ticker-box" id="tickerBox3" onclick="inspectBottomKpi(3)" title="Click to inspect Retained Accounts">
@@ -457,12 +457,12 @@
                   <div class="ticker-icon-circle emerald">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
                   </div>
-                  <span class="ticker-label">Retained Accounts</span>
+                  <span class="ticker-label">Customers Stayed</span>
                 </div>
                 <span class="ticker-mini-badge" id="kpiBottom3Badge">Active</span>
               </div>
               <div class="ticker-big-val" id="kpiBottom3Val" style="color: var(--accent-emerald);">73.46%</div>
-              <div class="ticker-subtext" id="kpiBottom3Sub">5,174 of 7,043 accounts retained</div>
+              <div class="ticker-subtext" id="kpiBottom3Sub">5,174 of 7,043 customers stayed</div>
             </div>
 
             <div class="ticker-box" id="tickerBox4" onclick="inspectBottomKpi(4)" title="Click to inspect Model Discrimination">
@@ -471,12 +471,12 @@
                   <div class="ticker-icon-circle primary">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
                   </div>
-                  <span class="ticker-label">Detection Recall</span>
+                  <span class="ticker-label">Prediction Accuracy</span>
                 </div>
                 <span class="ticker-mini-badge" id="kpiBottom4Badge">Random Forest</span>
               </div>
               <div class="ticker-big-val" id="kpiBottom4Val" style="color: var(--color-primary);">80.20%</div>
-              <div class="ticker-subtext" id="kpiBottom4Sub">ROC-AUC 0.84 | 8 out of 10 detected</div>
+              <div class="ticker-subtext" id="kpiBottom4Sub">Catches 8 out of 10 customers likely to leave</div>
             </div>
           </div>
         </div>
@@ -492,116 +492,116 @@
 
     const segmentData = {
       'All': {
-        kpi1Badge: '7,043 Accounts', kpi1Val: '26.54%', kpi1Pill: '1,869 Lost',
-        kpi1Sub: 'Portfolio baseline: 5,174 retained vs 1,869 churned',
-        kpi1RetainedPct: 73.5, kpi1ChurnPct: 26.5, kpi1Footer: '73.5% Retained',
+        kpi1Badge: '7,043 Customers', kpi1Val: '26.54%', kpi1Pill: '1,869 Left',
+        kpi1Sub: '5,174 customers stayed, 1,869 left',
+        kpi1RetainedPct: 73.5, kpi1ChurnPct: 26.5, kpi1Footer: '73.5% Stayed',
         kpi2Badge: '1,284 At Risk', kpi2Val: '₹1,39,130', kpi2Pill: 'High Risk',
-        kpi2Sub: 'Monthly recurring subscription revenue exposed to attrition',
+        kpi2Sub: 'Monthly sales at risk from customers who might leave',
         kpi3Badge: 'Months 0–12', kpi3Val: '47.44%', kpi3Pill: '1,037 Left',
-        kpi3Sub: 'Critical drop-off window before long-term loyalty stabilization',
+        kpi3Sub: 'Most customers who leave do so in their first 12 months',
         kpi3Footer: '1,037 of 2,186 in Yr 1',
         recordsLabel: 'Based on 7,043 Customer Records',
-        cohortRiskPillText: 'All Contract Segments',
+        cohortRiskPillText: 'All Supply Plans',
         cohortRiskPillClass: 'emerald',
-        cohortTitle: 'All Contract Segments',
-        cohortSub: 'Complete Portfolio: 7,043 Commercial Accounts',
+        cohortTitle: 'All Supply Plans',
+        cohortSub: 'All 7,043 retail & distributor customers',
         cohortRate: '26.54%',
         cohortRetainedPct: 73.5,
         cohortLostPct: 26.5,
-        cohortMeterLeft: '73.5% Retained (5,174)',
-        cohortMeterRight: '26.5% Churned (1,869)',
+        cohortMeterLeft: '73.5% Stayed (5,174)',
+        cohortMeterRight: '26.5% Left (1,869)',
         bot1Badge: '0–12m', bot1Val: '47.44%', bot1Color: 'var(--accent-rose)',
-        bot1Sub: '1,037 churned of 2,186 early accounts',
+        bot1Sub: '1,037 of 2,186 new customers left',
         bot2Badge: 'E-Check', bot2Val: '45.29%', bot2Color: 'var(--accent-amber)',
-        bot2Sub: 'Electronic check churn vs 15.2% on card',
+        bot2Sub: 'Manual e-check vs 15.2% on auto-card',
         bot3Badge: 'Active', bot3Val: '73.46%', bot3Color: 'var(--accent-emerald)',
-        bot3Sub: '5,174 of 7,043 accounts retained',
+        bot3Sub: '5,174 of 7,043 customers stayed',
         bot4Badge: 'Random Forest', bot4Val: '80.20%', bot4Color: 'var(--color-primary)',
-        bot4Sub: 'ROC-AUC 0.84 | 8 out of 10 detected'
+        bot4Sub: 'Catches 8 out of 10 customers likely to leave'
       },
       'Month-to-month': {
-        kpi1Badge: '3,875 Accounts', kpi1Val: '42.71%', kpi1Pill: '1,655 Lost',
-        kpi1Sub: 'High churn cohort: 2,220 retained vs 1,655 churned',
-        kpi1RetainedPct: 57.3, kpi1ChurnPct: 42.7, kpi1Footer: '57.3% Retained',
+        kpi1Badge: '3,875 Customers', kpi1Val: '42.71%', kpi1Pill: '1,655 Left',
+        kpi1Sub: '2,220 stayed, 1,655 left (highest drop-off group)',
+        kpi1RetainedPct: 57.3, kpi1ChurnPct: 42.7, kpi1Footer: '57.3% Stayed',
         kpi2Badge: '1,120 At Risk', kpi2Val: '₹1,22,470', kpi2Pill: 'Critical Risk',
-        kpi2Sub: 'Monthly rolling contracts with zero long-term commitment',
+        kpi2Sub: 'Monthly buyers with no lock-in — they can stop anytime',
         kpi3Badge: 'Months 0–12', kpi3Val: '58.20%', kpi3Pill: '962 Left',
-        kpi3Sub: 'Immediate attrition hotspot during first 12 billing cycles',
+        kpi3Sub: 'Over half leave within their first 12 months',
         kpi3Footer: '962 of 1,653 in Yr 1',
-        recordsLabel: 'Segment: 3,875 of 7,043 Accounts',
-        cohortRiskPillText: 'Highest Risk Cohort',
+        recordsLabel: '3,875 of 7,043 Customers',
+        cohortRiskPillText: 'Highest Risk Group',
         cohortRiskPillClass: 'rose',
-        cohortTitle: 'Month-to-Month Contracts',
-        cohortSub: 'Highest Risk Segment: 3,875 Accounts (55.0% of portfolio)',
+        cohortTitle: 'Month-to-Month Plan (No Lock-In)',
+        cohortSub: '3,875 customers (55.0% of total) — order month by month',
         cohortRate: '42.71%',
         cohortRetainedPct: 57.3,
         cohortLostPct: 42.7,
-        cohortMeterLeft: '57.3% Retained (2,220)',
-        cohortMeterRight: '42.7% Churned (1,655)',
+        cohortMeterLeft: '57.3% Stayed (2,220)',
+        cohortMeterRight: '42.7% Left (1,655)',
         bot1Badge: '0–12m Peak', bot1Val: '58.20%', bot1Color: 'var(--accent-rose)',
-        bot1Sub: '962 churned of 1,653 early accounts',
+        bot1Sub: '962 of 1,653 new customers left',
         bot2Badge: 'E-Check', bot2Val: '53.72%', bot2Color: 'var(--accent-rose)',
-        bot2Sub: 'Electronic check churn vs 23.4% on card',
+        bot2Sub: 'Manual e-check vs 23.4% on auto-card',
         bot3Badge: '2,220 Active', bot3Val: '57.29%', bot3Color: 'var(--accent-emerald)',
-        bot3Sub: '2,220 active accounts preserved',
+        bot3Sub: '2,220 active customers stayed',
         bot4Badge: 'Tuned ML', bot4Val: '83.60%', bot4Color: 'var(--color-primary)',
-        bot4Sub: 'Identifies 8.4 out of 10 at-risk accounts'
+        bot4Sub: 'Catches 8.4 out of 10 at-risk customers'
       },
       'One year': {
-        kpi1Badge: '1,473 Accounts', kpi1Val: '11.27%', kpi1Pill: '166 Lost',
-        kpi1Sub: 'Committed cohort: 1,307 retained vs 166 churned',
-        kpi1RetainedPct: 88.7, kpi1ChurnPct: 11.3, kpi1Footer: '88.7% Retained',
+        kpi1Badge: '1,473 Customers', kpi1Val: '11.27%', kpi1Pill: '166 Left',
+        kpi1Sub: '1,307 stayed, 166 left',
+        kpi1RetainedPct: 88.7, kpi1ChurnPct: 11.3, kpi1Footer: '88.7% Stayed',
         kpi2Badge: '112 At Risk', kpi2Val: '₹11,280', kpi2Pill: 'Medium Risk',
-        kpi2Sub: 'Subscribers nearing 12-month contract expiration milestones',
+        kpi2Sub: 'Customers nearing the end of their 1-year agreement',
         kpi3Badge: 'Months 0–12', kpi3Val: '14.80%', kpi3Pill: '52 Left',
-        kpi3Sub: 'Stabilized commitment with low first-year drop-off',
+        kpi3Sub: 'Steady customers with low first-year drop-off',
         kpi3Footer: '52 of 351 in Yr 1',
-        recordsLabel: 'Segment: 1,473 of 7,043 Accounts',
-        cohortRiskPillText: 'Medium Risk Cohort',
+        recordsLabel: '1,473 of 7,043 Customers',
+        cohortRiskPillText: 'Medium Risk Group',
         cohortRiskPillClass: 'amber',
-        cohortTitle: 'One-Year Annual Contracts',
-        cohortSub: 'Committed Cohort: 1,473 Accounts (20.9% of portfolio)',
+        cohortTitle: 'One-Year Supply Plan',
+        cohortSub: '1,473 customers (20.9% of total) — 1-year commitment',
         cohortRate: '11.27%',
         cohortRetainedPct: 88.7,
         cohortLostPct: 11.3,
-        cohortMeterLeft: '88.7% Retained (1,307)',
-        cohortMeterRight: '11.3% Churned (166)',
+        cohortMeterLeft: '88.7% Stayed (1,307)',
+        cohortMeterRight: '11.3% Left (166)',
         bot1Badge: '0–12m', bot1Val: '14.81%', bot1Color: 'var(--accent-amber)',
-        bot1Sub: '52 churned of 351 early accounts',
+        bot1Sub: '52 of 351 new customers left',
         bot2Badge: 'Renewal Window', bot2Val: '18.40%', bot2Color: 'var(--accent-amber)',
-        bot2Sub: 'Attrition spike near month 11–12 expiry',
+        bot2Sub: 'Most drop-offs happen around month 11–12 renewal',
         bot3Badge: '1,307 Active', bot3Val: '88.73%', bot3Color: 'var(--accent-emerald)',
-        bot3Sub: '1,307 committed accounts preserved',
+        bot3Sub: '1,307 committed customers stayed',
         bot4Badge: 'Random Forest', bot4Val: '76.50%', bot4Color: 'var(--color-primary)',
-        bot4Sub: 'Early renewal warning discrimination'
+        bot4Sub: 'Spots early renewal risk before contract ends'
       },
       'Two year': {
-        kpi1Badge: '1,695 Accounts', kpi1Val: '2.83%', kpi1Pill: '48 Lost',
-        kpi1Sub: 'Loyal baseline: 1,647 retained vs 48 churned',
-        kpi1RetainedPct: 97.2, kpi1ChurnPct: 2.8, kpi1Footer: '97.2% Retained',
+        kpi1Badge: '1,695 Customers', kpi1Val: '2.83%', kpi1Pill: '48 Left',
+        kpi1Sub: '1,647 stayed, only 48 left',
+        kpi1RetainedPct: 97.2, kpi1ChurnPct: 2.8, kpi1Footer: '97.2% Stayed',
         kpi2Badge: '52 At Risk', kpi2Val: '₹5,380', kpi2Pill: 'Low Risk',
-        kpi2Sub: 'Multi-year lock-in with minimum attrition exposure',
+        kpi2Sub: '2-year partners with very little risk of leaving',
         kpi3Badge: 'Months 0–12', kpi3Val: '3.20%', kpi3Pill: '23 Left',
-        kpi3Sub: 'Strongest retention foundation with near-zero attrition',
+        kpi3Sub: 'Most loyal group — almost nobody leaves in year 1',
         kpi3Footer: '23 of 718 in Yr 1',
-        recordsLabel: 'Segment: 1,695 of 7,043 Accounts',
-        cohortRiskPillText: 'Ultra-Low Risk Anchor',
+        recordsLabel: '1,695 of 7,043 Customers',
+        cohortRiskPillText: 'Lowest Risk Group',
         cohortRiskPillClass: 'emerald',
-        cohortTitle: 'Two-Year Multi-Annual Contracts',
-        cohortSub: 'Enterprise Anchor: 1,695 Accounts (24.1% of portfolio)',
+        cohortTitle: 'Two-Year Supply Plan',
+        cohortSub: '1,695 customers (24.1% of total) — 2-year commitment',
         cohortRate: '2.83%',
         cohortRetainedPct: 97.2,
         cohortLostPct: 2.8,
-        cohortMeterLeft: '97.2% Retained (1,647)',
-        cohortMeterRight: '2.8% Churned (48)',
+        cohortMeterLeft: '97.2% Stayed (1,647)',
+        cohortMeterRight: '2.8% Left (48)',
         bot1Badge: '0–12m Locked', bot1Val: '3.20%', bot1Color: 'var(--accent-emerald)',
-        bot1Sub: '23 churned of 718 early accounts',
-        bot2Badge: 'Stable Autopay', bot2Val: '4.12%', bot2Color: 'var(--accent-emerald)',
-        bot2Sub: 'Minimal friction & 95%+ bank transfer autopay',
+        bot1Sub: '23 of 718 new customers left',
+        bot2Badge: 'Auto-Pay', bot2Val: '4.12%', bot2Color: 'var(--accent-emerald)',
+        bot2Sub: 'Smooth billing — 95%+ use automatic bank transfer',
         bot3Badge: '1,647 Active', bot3Val: '97.17%', bot3Color: 'var(--accent-emerald)',
-        bot3Sub: '1,647 core multi-year accounts active',
+        bot3Sub: '1,647 long-term customers stayed',
         bot4Badge: 'Baseline Model', bot4Val: '72.10%', bot4Color: 'var(--color-primary)',
-        bot4Sub: 'Outlier attrition anomaly detection'
+        bot4Sub: 'Flags rare drop-offs in loyal partners'
       }
     };
 
