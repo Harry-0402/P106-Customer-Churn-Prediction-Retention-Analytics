@@ -137,17 +137,14 @@
 
           <div class="welcome-hero-right">
             <div class="contract-filter-bar">
-              <label for="contractFilterSelect" class="contract-filter-label">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
-                </svg>
-                <span>Supply Plan:</span>
-              </label>
-              <select id="contractFilterSelect" class="contract-filter-select" onchange="updateContractFilter(this.value)">
-                <option value="All">All Supply Plans</option>
-                <option value="Month-to-month">Month-to-Month (No Lock-In)</option>
-                <option value="One year">1-Year Supply Plan</option>
-                <option value="Two year">2-Year Supply Plan</option>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+              </svg>
+              <select id="contractFilterSelect" class="contract-filter-select" aria-label="Filter by supply plan" onchange="updateContractFilter(this.value)">
+                <option value="All">All Plans</option>
+                <option value="Month-to-month">Monthly Plan</option>
+                <option value="One year">1-Year Plan</option>
+                <option value="Two year">2-Year Plan</option>
               </select>
             </div>
           </div>
