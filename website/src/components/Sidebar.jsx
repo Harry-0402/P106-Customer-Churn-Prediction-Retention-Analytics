@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import ContractFilter from './ContractFilter';
 
 export const NAV_ITEMS = [
   {
@@ -93,7 +94,7 @@ export const NAV_ITEMS = [
   },
 ];
 
-export default function Sidebar({ activePage, onNavigate, mobileOpen, onClose }) {
+export default function Sidebar({ activePage, onNavigate, supplyPlan, onSupplyPlanChange, mobileOpen, onClose }) {
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
@@ -140,6 +141,10 @@ export default function Sidebar({ activePage, onNavigate, mobileOpen, onClose })
             </li>
           ))}
         </ul>
+
+        <div style={{ marginTop: '0.85rem' }}>
+          <ContractFilter value={supplyPlan} onChange={onSupplyPlanChange} />
+        </div>
 
         <div className="rx-sidebar-footer">
           <div className="rx-sidebar-footer-label">Random Forest Champion</div>

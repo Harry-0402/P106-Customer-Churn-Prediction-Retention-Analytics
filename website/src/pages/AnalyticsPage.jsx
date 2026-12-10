@@ -1,12 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import Chart from 'chart.js/auto';
 import HeroBanner from '../components/HeroBanner';
-import ContractFilter from '../components/ContractFilter';
 import ChartPanel from '../components/ChartPanel';
 
-export default function AnalyticsPage() {
-  const [filterCategory, setFilterCategory] = useState('All');
-
+export default function AnalyticsPage({ supplyPlan = 'All' }) {
   const distCanvasRef = useRef(null);
   const contractCanvasRef = useRef(null);
   const tenureCanvasRef = useRef(null);
@@ -132,15 +129,15 @@ export default function AnalyticsPage() {
     let retained = [2220, 1307, 1647];
     let churned = [1655, 166, 48];
 
-    if (filterCategory !== 'All') {
-      labels = [filterCategory];
-      if (filterCategory === 'Month-to-month') {
+    if (supplyPlan !== 'All') {
+      labels = [supplyPlan];
+      if (supplyPlan === 'Month-to-month') {
         retained = [2220];
         churned = [1655];
-      } else if (filterCategory === 'One year') {
+      } else if (supplyPlan === 'One year') {
         retained = [1307];
         churned = [166];
-      } else if (filterCategory === 'Two year') {
+      } else if (supplyPlan === 'Two year') {
         retained = [1647];
         churned = [48];
       }
@@ -175,14 +172,13 @@ export default function AnalyticsPage() {
         contractChartInstanceRef.current.destroy();
       }
     };
-  }, [filterCategory]);
+  }, [supplyPlan]);
 
   return (
     <>
       <HeroBanner
         title="Why Customers Leave & Group Trends"
         subtitle="See which supply plans, billing habits, and time periods cause customers to stop ordering."
-        right={<ContractFilter value={filterCategory} onChange={setFilterCategory} />}
       />
 
       <div className="rx-grid-2">

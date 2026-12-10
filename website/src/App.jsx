@@ -25,6 +25,7 @@ function getPageFromHash() {
 
 export default function App() {
   const [activePage, setActivePage] = useState(getPageFromHash);
+  const [supplyPlan, setSupplyPlan] = useState('All');
 
   useEffect(() => {
     const onHashChange = () => setActivePage(getPageFromHash());
@@ -49,8 +50,13 @@ export default function App() {
   const { Component } = PAGES[activePage] || PAGES.dashboard;
 
   return (
-    <Layout activePage={activePage} onNavigate={navigate}>
-      <Component onNavigate={navigate} />
+    <Layout
+      activePage={activePage}
+      onNavigate={navigate}
+      supplyPlan={supplyPlan}
+      onSupplyPlanChange={setSupplyPlan}
+    >
+      <Component onNavigate={navigate} supplyPlan={supplyPlan} />
     </Layout>
   );
 }

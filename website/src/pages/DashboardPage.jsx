@@ -1,19 +1,17 @@
 import React, { useState } from 'react';
 import HeroBanner from '../components/HeroBanner';
-import ContractFilter from '../components/ContractFilter';
 import KpiCard from '../components/KpiCard';
 import TickerCard from '../components/TickerCard';
 import ChartPanel from '../components/ChartPanel';
 import { SEGMENT_DATA, getGreeting, getTenureRisk, exportContractRiskCSV } from '../data/dashboardData';
 
-export default function DashboardPage({ onNavigate }) {
-  const [category, setCategory] = useState('All');
+export default function DashboardPage({ onNavigate, supplyPlan = 'All' }) {
   const [tenureMonth, setTenureMonth] = useState(3);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [inspectedKpi, setInspectedKpi] = useState(null);
 
-  const d = SEGMENT_DATA[category] || SEGMENT_DATA.All;
-  const tenureInfo = getTenureRisk(tenureMonth, category);
+  const d = SEGMENT_DATA[supplyPlan] || SEGMENT_DATA.All;
+  const tenureInfo = getTenureRisk(tenureMonth, supplyPlan);
 
   const handleRefresh = () => {
     setIsRefreshing(true);
@@ -26,11 +24,10 @@ export default function DashboardPage({ onNavigate }) {
       <HeroBanner
         title={getGreeting()}
         subtitle="Real-time overview of customer churn, revenue at risk, and account retention insights."
-        right={<ContractFilter value={category} onChange={setCategory} />}
       />
 
-      {/* 4-Card KPI Metric Grid */}
-      <div className="rx-grid-4">
+      {/* 3-Card KPI Metric Grid */}
+      <div className="rx-grid-3">
         <KpiCard
           title="Overall Churn Rate"
           badge={d.kpi1Badge}
@@ -81,28 +78,6 @@ export default function DashboardPage({ onNavigate }) {
           footerLinkLabel="Cohort"
           onFooterClick={() => onNavigate('analytics')}
         />
-
-        <div className="rx-hero-kpi-card">
-          <div>
-            <div className="rx-hero-kpi-top">
-              <span className="rx-hero-kpi-brand">RetainX Platform</span>
-              <span className="rx-pill rx-pill-emerald">Active</span>
-            </div>
-            <h2 className="rx-hero-kpi-title">Retention Opportunity</h2>
-            <p className="rx-hero-kpi-desc">
-              Spot at-risk customers early and save up to <strong>₹4,17,392/yr</strong> in recurring sales.
-            </p>
-          </div>
-
-          <div className="rx-hero-kpi-actions">
-            <button type="button" className="rx-btn rx-btn-mint" onClick={() => onNavigate('prediction')}>
-              Predict Customer Risk
-            </button>
-            <button type="button" className="rx-btn rx-btn-ghost-dark" onClick={() => onNavigate('retention')}>
-              Retention Plans
-            </button>
-          </div>
-        </div>
       </div>
 
       {/* Supply Plan Breakdown */}

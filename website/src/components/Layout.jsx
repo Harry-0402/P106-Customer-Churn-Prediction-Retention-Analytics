@@ -3,7 +3,7 @@ import Sidebar, { NAV_ITEMS } from './Sidebar';
 
 const MOBILE_PRIMARY_IDS = ['dashboard', 'analytics', 'prediction', 'customers'];
 
-export default function Layout({ activePage, onNavigate, children }) {
+export default function Layout({ activePage, onNavigate, supplyPlan, onSupplyPlanChange, children }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const currentNav = NAV_ITEMS.find((item) => item.id === activePage) || NAV_ITEMS[0];
@@ -14,6 +14,8 @@ export default function Layout({ activePage, onNavigate, children }) {
       <Sidebar
         activePage={activePage}
         onNavigate={onNavigate}
+        supplyPlan={supplyPlan}
+        onSupplyPlanChange={onSupplyPlanChange}
         mobileOpen={mobileOpen}
         onClose={() => setMobileOpen(false)}
       />
