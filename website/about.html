@@ -97,7 +97,7 @@
       <div class="sidebar-bottom-card">
         <div class="sidebar-bottom-title">Project Documentation</div>
         <div class="sidebar-bottom-desc">
-          Technical specifications and system architecture documentation.
+          Plain-language guide to how the system works and how data is organized.
         </div>
         <a href="index.html" class="btn-glowing-action" style="width: 100%; justify-content: center; font-size: 0.75rem; padding: 0.45rem 0.75rem;">
           <span>Back to Dashboard</span>
@@ -117,10 +117,10 @@
         <div class="welcome-hero-card">
           <div class="welcome-hero-left">
             <h1 class="welcome-hero-title">
-              System Methodology & Documentation
+              How It Works &amp; Project Guide
             </h1>
             <p class="welcome-hero-subtitle">
-              Technical specifications, machine learning classifier benchmarks, feature importance audits, and business retention framework.
+              A simple overview of how customer data is cleaned, how the prediction model works, and what each field means.
             </p>
           </div>
 
@@ -154,10 +154,10 @@
         <div class="chart-panel-card" style="margin-bottom: 2rem;">
           <div class="chart-panel-header">
             <div>
-              <div class="chart-panel-title">End-to-End Layered System Architecture</div>
-              <div class="chart-panel-sub">From relational data ingestion to client-side BI presentation</div>
+              <div class="chart-panel-title">How the System Is Built</div>
+              <div class="chart-panel-sub">From raw customer records to your browser dashboard</div>
             </div>
-            <span class="badge-neon badge-neon-purple">Multi-Tier Pipeline</span>
+            <span class="badge-neon badge-neon-purple">4 Simple Steps</span>
           </div>
 
           <div class="modern-table-container">
@@ -172,28 +172,28 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>1. Data Layer</strong></td>
-                  <td>MySQL, Relational Schema, CSV</td>
-                  <td>Transactional records storage, referential constraints, schema validation.</td>
+                  <td><strong>1. Data Storage</strong></td>
+                  <td>MySQL, CSV</td>
+                  <td>Stores raw customer records and checks that every field is valid.</td>
                   <td><code>raw_customers.csv</code></td>
                 </tr>
                 <tr>
-                  <td><strong>2. Analytics Layer</strong></td>
+                  <td><strong>2. Data Cleaning</strong></td>
                   <td>Python 3.12, Pandas, NumPy, Jupyter</td>
-                  <td>Data profiling, null imputation, tenure segmentation, cohort analysis.</td>
+                  <td>Fills missing values, groups customers by age, and finds drop-off patterns.</td>
                   <td><code>cleaned_customer_data.csv</code></td>
                 </tr>
                 <tr>
-                  <td><strong>3. Machine Learning</strong></td>
-                  <td>Scikit-Learn, Joblib, Cross-Validation</td>
-                  <td>Feature encoding, stratified train/test split, model training & thresholding.</td>
+                  <td><strong>3. Prediction Model</strong></td>
+                  <td>Scikit-Learn, Joblib</td>
+                  <td>Trains and tests the model so it can spot customers likely to leave.</td>
                   <td><code>churn_model.pkl</code></td>
                 </tr>
                 <tr>
-                  <td><strong>4. Web BI Platform</strong></td>
+                  <td><strong>4. Web Dashboard</strong></td>
                   <td>HTML5, CSS3, JavaScript, Chart.js</td>
-                  <td>Executive KPI dashboard, risk simulator, customer explorer, and playbooks.</td>
-                  <td>Self-contained Web Platform</td>
+                  <td>Shows key numbers, the risk calculator, customer list, and action plans.</td>
+                  <td>Web Dashboard</td>
                 </tr>
               </tbody>
             </table>
@@ -204,8 +204,8 @@
         <div class="chart-panel-card" style="margin-bottom: 2rem;">
           <div class="chart-panel-header">
             <div>
-              <div class="chart-panel-title">Standardized Data Dictionary</div>
-              <div class="chart-panel-sub">Schema specifications and role assignments in churn modeling</div>
+              <div class="chart-panel-title">Data Fields Explained</div>
+              <div class="chart-panel-sub">What each customer detail means and how it helps predict drop-off</div>
             </div>
             <span class="badge-neon badge-neon-emerald">12 Key Fields</span>
           </div>

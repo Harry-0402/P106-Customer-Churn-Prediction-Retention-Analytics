@@ -289,12 +289,12 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
                 </svg>
-                <span>Contract Risk Breakdown</span>
+                <span>Supply Plan Breakdown</span>
               </div>
-              <span class="deep-dive-subtitle">Dynamic cohort diagnostics, tenure sensitivity analysis, and retention telemetry</span>
+              <span class="deep-dive-subtitle">Compare drop-off rates across supply plans, customer age, and payment methods</span>
             </div>
             <div class="deep-dive-tools">
-              <button class="tool-icon-btn" id="btnRefreshDeepDive" onclick="refreshContractTelemetry()" title="Refresh Cohort Telemetry">
+              <button class="tool-icon-btn" id="btnRefreshDeepDive" onclick="refreshContractTelemetry()" title="Refresh Data">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
               </button>
               <button class="tool-icon-btn" onclick="exportContractRiskCSV()" title="Download Contract Breakdown CSV">
@@ -317,31 +317,31 @@
                   </div>
                   <span id="cohortRiskPill" class="cohort-risk-pill emerald">
                     <span style="width: 6px; height: 6px; border-radius: 50%; background: currentColor;"></span>
-                    <span id="cohortRiskPillText">All Contract Segments</span>
+                    <span id="cohortRiskPillText">All Supply Plans</span>
                   </span>
                 </div>
 
                 <div class="cohort-title-row">
-                  <div class="cohort-name" id="cohortTitleName">All Contract Segments</div>
-                  <a href="analytics.html" class="asset-arrow-btn" title="Inspect Segment in Churn Drivers">
+                  <div class="cohort-name" id="cohortTitleName">All Supply Plans</div>
+                  <a href="analytics.html" class="asset-arrow-btn" title="See Full Breakdown">
                     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
                   </a>
                 </div>
 
                 <div class="cohort-count-sub" id="cohortAccountCount">
-                  Complete Portfolio: 7,043 Commercial Accounts
+                  All 7,043 retail &amp; distributor customers
                 </div>
 
                 <div class="big-cohort-number" id="cohortBigVal">
                   26.54%
-                  <span class="big-cohort-unit">Churn Rate</span>
+                  <span class="big-cohort-unit">Drop-Off Rate</span>
                 </div>
 
                 <!-- Visual Retained vs Churned Bar -->
                 <div class="cohort-meter-wrap">
                   <div class="cohort-meter-header">
-                    <span id="cohortMeterLabelLeft" style="color: var(--accent-emerald);">73.5% Retained (5,174)</span>
-                    <span id="cohortMeterLabelRight" style="color: var(--accent-rose);">26.5% Churned (1,869)</span>
+                    <span id="cohortMeterLabelLeft" style="color: var(--accent-emerald);">73.5% Stayed (5,174)</span>
+                    <span id="cohortMeterLabelRight" style="color: var(--accent-rose);">26.5% Left (1,869)</span>
                   </div>
                   <div class="cohort-meter-bar">
                     <div id="cohortMeterRetained" class="cohort-meter-fill-retained" style="width: 73.5%;"></div>
@@ -357,7 +357,7 @@
                 </a>
                 <a href="prediction.html" class="btn-outline-action">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                  <span>Test Risk Simulator</span>
+                  <span>Check Customer Risk</span>
                 </a>
               </div>
             </div>

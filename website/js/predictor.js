@@ -94,31 +94,31 @@ const ChurnPredictor = {
     // Extract primary drivers
     const drivers = [];
     if (data.contract === 'Month-to-month') {
-      drivers.push('Month-to-month rolling contract (highest attrition risk across retail accounts)');
+      drivers.push('Month-to-month plan with no lock-in (highest chance of stopping orders)');
     }
     if (data.tenure <= 12) {
-      drivers.push(`Early relationship tenure (${data.tenure} months) within critical 1-year trial window`);
+      drivers.push(`Newer customer (${data.tenure} months) — still in the risky first 12 months`);
     } else {
-      drivers.push(`Established distributor loyalty buffer with ${data.tenure} months continuous ordering`);
+      drivers.push(`Long-term customer (${data.tenure} months of steady orders)`);
     }
     if ((data.internet === 'Healthy Seeds Mix' || data.internet === 'Fiber optic') && data.tech_support === 'No') {
-      drivers.push('Premium Healthy Seeds Mix category ordered without dedicated trade merchandising or sampling support');
+      drivers.push('Orders Healthy Seeds Mix without a dedicated store support rep');
     }
     if (data.payment === 'Electronic check') {
-      drivers.push('Manual check payment clearing (associated with higher payment friction and settlement delays)');
+      drivers.push('Pays by manual electronic check (slower and leads to more drop-offs)');
     }
     if (data.monthly > 80) {
-      drivers.push(`High monthly wholesale order volume (₹${data.monthly.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}/mo) without volume tier discount`);
+      drivers.push(`High monthly order value (₹${data.monthly.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}/mo) without a bulk discount`);
     }
 
-    // Prescribe Action
+    // Recommend Action
     let recommendation = '';
     if (riskTier === 'High') {
-      recommendation = 'Critical Retention Intervention: Dispatch Key Account Manager for immediate on-site store visit, offer a 20% discount on a 1-year annual supply contract migration, and bundle 6 months of dedicated trade merchandising visits and counter tasting display kits.';
+      recommendation = 'Act Now: Have an account manager visit the store, offer 20% off to switch to a 1-year supply plan, and include 6 months of free merchandising support and tasting kits.';
     } else if (riskTier === 'Medium') {
-      recommendation = 'Proactive Engagement: Trigger annual contract renewal review, deliver complimentary Seeds Mix 4-flavour tasting sampler box, and activate 100% damaged/expiry stock return protection.';
+      recommendation = 'Check In Early: Reach out before their 1-year plan ends, send a free 4-flavour Seeds Mix tasting box, and offer 100% expired-stock return protection.';
     } else {
-      recommendation = 'Relationship Maintenance: Maintain automated wholesale fulfillment, evaluate for VIP Tier distributor pricing, and install branded floor display units.';
+      recommendation = 'Keep Growing: Keep automatic deliveries running smoothly, offer VIP partner pricing, and provide branded store display racks.';
     }
 
     return {
