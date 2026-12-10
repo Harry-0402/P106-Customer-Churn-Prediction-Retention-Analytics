@@ -6,6 +6,42 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap');
 
+/* Smooth Cross-Document Page Transitions */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(sidebar),
+::view-transition-new(sidebar) {
+  animation: none;
+}
+
+::view-transition-old(main-content) {
+  animation: 140ms ease-out both fadeOutContent;
+}
+
+::view-transition-new(main-content) {
+  animation: 180ms ease-out both fadeInContent;
+}
+
+@keyframes fadeOutContent {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes fadeInContent {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sidebar {
+  view-transition-name: sidebar;
+}
+
+.app-main {
+  view-transition-name: main-content;
+}
+
 :root {
   /* Core Style Guide Palette */
   --color-primary: #14532d;      /* Deep Forest Green */
