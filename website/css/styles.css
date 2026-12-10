@@ -225,11 +225,118 @@ select {
   color: #ffffff;
 }
 
-.rx-sidebar .rx-select-pill {
+/* Custom Supply Plan Dropdown */
+.rx-dropdown {
+  position: relative;
   width: 100%;
+}
+
+.rx-dropdown-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0.8rem;
   border-radius: var(--radius-md);
-  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.rx-dropdown-trigger:hover {
+  background: var(--bg-surface);
+  border-color: var(--brand-primary);
+}
+
+.rx-dropdown-trigger.open {
+  background: var(--bg-surface);
+  border-color: var(--brand-forest);
+  box-shadow: 0 0 0 3px rgba(20, 83, 45, 0.1);
+}
+
+.rx-dropdown-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.rx-dropdown-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.rx-dropdown-chevron {
+  color: var(--text-secondary);
+  transition: transform 0.18s ease;
+}
+
+.rx-dropdown-trigger.open .rx-dropdown-chevron {
+  transform: rotate(180deg);
+}
+
+.rx-dropdown-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 6px);
+  list-style: none;
+  margin: 0;
+  padding: 0.35rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.rx-dropdown-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.52rem 0.65rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.rx-dropdown-option:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.rx-dropdown-option.active {
+  background: var(--brand-mint-soft);
+  color: var(--brand-forest);
+  font-weight: 700;
+}
+
+.rx-dropdown-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+}
+
+.rx-dropdown-option.active .rx-dropdown-meta {
+  color: var(--brand-forest);
 }
 
 .rx-sidebar-footer-label {
