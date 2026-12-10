@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RetainX® | Retention Playbook & Customer Explorer</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <a href="index.html" class="brand-wrapper">
+        <div class="brand-symbol">SR</div>
+        <span class="brand-text-title">SnackRush</span>
+      </a>
+
+      <ul class="sidebar-nav">
+        <li>
+          <a href="index.html" class="nav-item-link">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>
+              </svg>
+            </span>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="company.html" class="nav-item-link">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18"/><path d="M3 7v14"/><path d="M21 7v14"/><path d="M9 21V11h6v10"/><path d="M7 3h10a2 2 0 0 1 2 2v2H5V5a2 2 0 0 1 2-2z"/>
+              </svg>
+            </span>
+            <span>Company Profile</span>
+            <span class="badge-tag-mini">FMCG</span>
+          </a>
+        </li>
+        <li>
+          <a href="analytics.html" class="nav-item-link">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>
+              </svg>
+            </span>
+            <span>Churn Drivers</span>
+          </a>
+        </li>
+        <li>
+          <a href="prediction.html" class="nav-item-link">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </span>
+            <span>Risk Simulator</span>
+            <span class="badge-tag-mini">ML</span>
+          </a>
+        </li>
+        <li>
+          <a href="retention.html" class="nav-item-link active">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/>
+              </svg>
+            </span>
+            <span>Retention Playbook</span>
+          </a>
+        </li>
+        <li>
+          <a href="customers.html" class="nav-item-link">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </span>
+            <span>Customer Explorer</span>
+            <span class="badge-tag-mini">Live</span>
+          </a>
+        </li>
+        <li>
+          <a href="about.html" class="nav-item-link">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/>
+              </svg>
+            </span>
+            <span>Documentation</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Sidebar Bottom Card (Image 3) -->
+      <div class="sidebar-bottom-card">
+        <div class="sidebar-bottom-title">Proactive Interventions</div>
+        <div class="sidebar-bottom-desc">
+          Automated retention strategies targeting early friction points.
+        </div>
+        <a href="prediction.html" class="btn-glowing-action" style="width: 100%; justify-content: center; font-size: 0.75rem; padding: 0.45rem 0.75rem;">
+          <span>Simulate Pricing</span>
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>
+
+      <!-- User Profile Badge (Moved from Header to below Image 3) -->
+      <div class="sidebar-user-card" title="Click to update Google Email account" onclick="UserProfile.promptChangeEmail()">
+        <div class="user-avatar-circle header-avatar-initials">HC</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name header-user-name">Harish Chavan</div>
+          <div class="sidebar-user-email">harish.chavan@gmail.com</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Container -->
+    <div class="app-main">
+
+      <!-- Viewport Body -->
+      <main class="content-body">
+
+        <!-- Hero Banner (Matching Image 2 Style) -->
+        <div class="welcome-hero-card">
+          <div class="welcome-hero-left">
+            <div class="welcome-badges-row">
+              <span class="welcome-pill-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/>
+                </svg>
+                <span>Retention Strategies</span>
+              </span>
+              <span class="welcome-pill-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+                <span>₹4,17,392 Projected ROI</span>
+              </span>
+            </div>
+            <h1 class="welcome-hero-title">
+              Customer Retention Action Plans
+            </h1>
+            <p class="welcome-hero-subtitle">
+              Prescriptive commercial interventions mapped to risk tiers with projected annual retention ROI across critical cohorts.
+            </p>
+          </div>
+
+          <div class="welcome-hero-right">
+            <a href="prediction.html" class="welcome-cta-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+              <span>Test Account Risk</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 4 Stat Ticker Cards for Financial Impact -->
+        <div class="stat-ticker-row" style="margin-bottom: 2rem; border-top: none; padding-top: 0;">
+          <div class="ticker-box">
+            <div class="ticker-label-row">
+              <span class="ticker-label">Critical Risk Pool</span>
+              <span class="ticker-mini-badge">&gt;65%</span>
+            </div>
+            <div class="ticker-big-val" style="color: var(--accent-rose);">1,284</div>
+            <div class="ticker-subtext">Immediate retention targets</div>
+          </div>
+
+          <div class="ticker-box">
+            <div class="ticker-label-row">
+              <span class="ticker-label">MRR At Risk</span>
+              <span class="ticker-mini-badge">Monthly</span>
+            </div>
+            <div class="ticker-big-val" style="color: var(--accent-amber);">₹1,39,130</div>
+            <div class="ticker-subtext">Exposed subscription revenue</div>
+          </div>
+
+          <div class="ticker-box">
+            <div class="ticker-label-row">
+              <span class="ticker-label">Target 25% Save</span>
+              <span class="ticker-mini-badge">Yield</span>
+            </div>
+            <div class="ticker-big-val" style="color: var(--accent-emerald);">₹34,782/mo</div>
+            <div class="ticker-subtext">Monthly recurring savings</div>
+          </div>
+
+          <div class="ticker-box">
+            <div class="ticker-label-row">
+              <span class="ticker-label">Projected Annual ROI</span>
+              <span class="ticker-mini-badge">Net Value</span>
+            </div>
+            <div class="ticker-big-val" style="color: var(--color-primary);">₹4,17,392</div>
+            <div class="ticker-subtext">Net annual revenue preserved</div>
+          </div>
+        </div>
+
+        <!-- 3 Retention Playbooks -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-bottom: 2rem;">
+
+          <!-- High Risk Playbook -->
+          <div class="chart-panel-card" style="border-top: 2px solid var(--accent-rose);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <span class="badge-neon badge-neon-rose">High Risk (&gt;65%)</span>
+              <span style="font-size: 0.75rem; font-weight: 700; color: var(--accent-rose);">Priority 1</span>
+            </div>
+            <div style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem;">Immediate Intervention</div>
+            <div style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
+              Target month-to-month subscribers with high bills in their first 12 months.
+            </div>
+            <ul style="padding-left: 1.15rem; font-size: 0.78rem; color: var(--text-secondary); line-height: 1.6;">
+              <li><strong>20% Wholesale Discount:</strong> On migrating to a 1-year annual supply contract.</li>
+              <li><strong>6 Months Complimentary:</strong> Trade Merchandiser Support &amp; 100% Expiry Cover.</li>
+              <li><strong>₹200 Invoice Credit:</strong> For migrating from manual electronic checks to automated auto-pay.</li>
+            </ul>
+          </div>
+
+          <!-- Medium Risk Playbook -->
+          <div class="chart-panel-card" style="border-top: 2px solid var(--accent-amber);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <span class="badge-neon badge-neon-amber">Medium Risk (35-65%)</span>
+              <span style="font-size: 0.75rem; font-weight: 700; color: var(--accent-amber);">Priority 2</span>
+            </div>
+            <div style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem;">Proactive Engagement</div>
+            <div style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
+              Target accounts approaching contract expiration or showing minor re-ordering slowdowns.
+            </div>
+            <ul style="padding-left: 1.15rem; font-size: 0.78rem; color: var(--text-secondary); line-height: 1.6;">
+              <li><strong>Early-Bird Renewal:</strong> 15% discount for renewing annual supply contract 60 days early.</li>
+              <li><strong>CSAT Pulse Survey:</strong> Dedicated Key Account Manager satisfaction &amp; inventory check.</li>
+              <li><strong>Seeds Mix Sampling Kit:</strong> Free 4-flavour tasting display boxes (Classic Salted, Peri-Peri, Tangy Masala, Mint &amp; Herbs).</li>
+            </ul>
+          </div>
+
+          <!-- Low Risk Playbook -->
+          <div class="chart-panel-card" style="border-top: 2px solid var(--accent-emerald);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <span class="badge-neon badge-neon-emerald">Low Risk (&lt;35%)</span>
+              <span style="font-size: 0.75rem; font-weight: 700; color: var(--accent-emerald);">Priority 3</span>
+            </div>
+            <div style="font-size: 1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem;">Value Expansion</div>
+            <div style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1rem;">
+              Nurture long-tenure retailer accounts on multi-year contracts with automated settlement.
+            </div>
+            <ul style="padding-left: 1.15rem; font-size: 0.78rem; color: var(--text-secondary); line-height: 1.6;">
+              <li><strong>VIP Partner Perks:</strong> Annual partnership recognition gift &amp; priority production allotment.</li>
+              <li><strong>Cross-Sell Bundling:</strong> Co-branded retail display racks &amp; promotional margin bundles.</li>
+              <li><strong>Referral Program:</strong> ₹500 wholesale credit for introducing new retail stockists.</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <!-- Retention Campaign Execution Matrix & Channel Orchestration -->
+        <div class="chart-panel-card" style="margin-bottom: 2rem;">
+          <div class="chart-panel-header">
+            <div>
+              <div class="chart-panel-title">Retention Campaign Execution Matrix &amp; Channel Orchestration</div>
+              <div class="chart-panel-sub">Automated intervention workflows mapped to customer risk profiles, contract states, and primary attrition drivers</div>
+            </div>
+            <a href="customers.html" class="welcome-cta-btn" style="padding: 0.45rem 0.95rem; font-size: 0.78rem;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 14px; height: 14px;">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+              <span>Browse All 7,043 Customers</span>
+            </a>
+          </div>
+
+          <!-- Campaign Matrix Table -->
+          <div class="modern-table-container">
+            <table class="modern-table">
+              <thead>
+                <tr>
+                  <th>Campaign Track</th>
+                  <th>Target Cohort &amp; Trigger</th>
+                  <th>Recommended Offer &amp; Incentive</th>
+                  <th>Primary Delivery Channel</th>
+                  <th>Average Save Rate</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div style="font-weight: 700; color: var(--color-primary);">Contract Migration Sprint</div>
+                    <div style="font-size: 0.75rem; color: #64748b;">High Risk Month-to-Month</div>
+                  </td>
+                  <td>
+                    <span class="badge-neon badge-neon-rose" style="margin-bottom: 0.25rem; display: inline-block;">Tenure &lt; 12 mos</span>
+                    <div style="font-size: 0.75rem; color: var(--text-secondary);">Month-to-month + Bill &gt; ₹70</div>
+                  </td>
+                  <td style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45;">
+                    <strong>20% Monthly Rate Discount</strong> upon switching to a 1-year contract lock + free 6 months Technical Support.
+                  </td>
+                  <td>
+                    <span class="badge-neon badge-neon-purple">SMS &amp; Email + In-App Push</span>
+                  </td>
+                  <td>
+                    <div style="font-weight: 700; color: var(--accent-emerald);">32.4% Save Rate</div>
+                    <div style="font-size: 0.72rem; color: #64748b;">416 accounts saved/yr</div>
+                  </td>
+                  <td>
+                    <span class="asset-status-pill green">
+                      <svg width="6" height="6" viewBox="0 0 6 6" fill="currentColor"><circle cx="3" cy="3" r="3"/></svg>
+                      Active
+                    </span>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <div style="font-weight: 700; color: var(--color-primary);">Trade Merchandising &amp; Expiry Cover</div>
+                    <div style="font-size: 0.75rem; color: #64748b;">Healthy Seeds Mix Stock Protection</div>
+                  </td>
+                  <td>
+                    <span class="badge-neon badge-neon-amber" style="margin-bottom: 0.25rem; display: inline-block;">Healthy Seeds Mix</span>
+                    <div style="font-size: 0.75rem; color: var(--text-secondary);">No Dedicated Merchandiser &amp; No Return Cover</div>
+                  </td>
+                  <td style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45;">
+                    <strong>Complimentary 6-Month Trade Merchandising Bundle:</strong> Bi-weekly field visits, branded counter display racks, and 100% credit note cover for unsold/damaged stock.
+                  </td>
+                  <td>
+                    <span class="badge-neon badge-neon-purple">KAM Field Visit &amp; Sample Kit</span>
+                  </td>
+                  <td>
+                    <div style="font-weight: 700; color: var(--accent-emerald);">28.6% Save Rate</div>
+                    <div style="font-size: 0.72rem; color: #64748b;">367 accounts saved/yr</div>
+                  </td>
+                  <td>
+                    <span class="asset-status-pill green">
+                      <svg width="6" height="6" viewBox="0 0 6 6" fill="currentColor"><circle cx="3" cy="3" r="3"/></svg>
+                      Active
+                    </span>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <div style="font-weight: 700; color: var(--color-primary);">Auto-Pay Modernization Sprint</div>
+                    <div style="font-size: 0.75rem; color: #64748b;">Payment Friction Reduction</div>
+                  </td>
+                  <td>
+                    <span class="badge-neon badge-neon-rose" style="margin-bottom: 0.25rem; display: inline-block;">Electronic Check</span>
+                    <div style="font-size: 0.75rem; color: var(--text-secondary);">Manual check payers with &gt;45% churn risk</div>
+                  </td>
+                  <td style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45;">
+                    <strong>₹200 One-Time Invoice Credit</strong> applied directly to next cycle upon linking automated UPI / Net Banking auto-pay.
+                  </td>
+                  <td>
+                    <span class="badge-neon badge-neon-purple">Billing Portal Modal &amp; SMS</span>
+                  </td>
+                  <td>
+                    <div style="font-weight: 700; color: var(--accent-emerald);">24.1% Save Rate</div>
+                    <div style="font-size: 0.72rem; color: #64748b;">309 accounts saved/yr</div>
+                  </td>
+                  <td>
+                    <span class="asset-status-pill green">
+                      <svg width="6" height="6" viewBox="0 0 6 6" fill="currentColor"><circle cx="3" cy="3" r="3"/></svg>
+                      Active
+                    </span>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <div style="font-weight: 700; color: var(--color-primary);">VIP Loyalty &amp; Renewal Lock-In</div>
+                    <div style="font-size: 0.75rem; color: #64748b;">High-Value Account Protection</div>
+                  </td>
+                  <td>
+                    <span class="badge-neon badge-neon-emerald" style="margin-bottom: 0.25rem; display: inline-block;">Tenure &gt; 24 mos</span>
+                    <div style="font-size: 0.75rem; color: var(--text-secondary);">1-Year or 2-Year Contract expiring in &lt;60 days</div>
+                  </td>
+                  <td style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45;">
+                    <strong>Exclusive Loyalty Price Guarantee</strong> for 24 months + priority wholesale order fulfillment and complimentary Seeds Mix tasting dispensers.
+                  </td>
+                  <td>
+                    <span class="badge-neon badge-neon-purple">Dedicated Account Manager</span>
+                  </td>
+                  <td>
+                    <div style="font-weight: 700; color: var(--accent-emerald);">41.8% Save Rate</div>
+                    <div style="font-size: 0.72rem; color: #64748b;">536 accounts saved/yr</div>
+                  </td>
+                  <td>
+                    <span class="asset-status-pill green">
+                      <svg width="6" height="6" viewBox="0 0 6 6" fill="currentColor"><circle cx="3" cy="3" r="3"/></svg>
+                      Active
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Interactive Campaign Economics & ROI Simulator -->
+        <div class="chart-panel-card" style="margin-bottom: 2rem;">
+          <div class="chart-panel-header">
+            <div>
+              <div class="chart-panel-title">Interactive Retention Campaign Economic Calculator</div>
+              <div class="chart-panel-sub">Simulate budget allocations, rescue rates, and net annual preserved revenue across target cohorts</div>
+            </div>
+            <span class="badge-neon badge-neon-purple">Financial Model</span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1.1fr 1.3fr; gap: 2rem; align-items: start;">
+            
+            <!-- Interactive Sliders / Inputs -->
+            <div style="display: flex; flex-direction: column; gap: 1.25rem; background: #ffffff; padding: 1.25rem; border-radius: var(--radius-md); border: 1.5px solid rgba(6, 35, 18, 0.08);">
+              
+              <!-- Slider 1: Target Customers -->
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                  <label for="simTargetPool" style="font-size: 0.82rem; font-weight: 700; color: var(--text-primary);">High-Risk Target Pool</label>
+                  <span id="simTargetPoolVal" style="font-size: 0.85rem; font-weight: 800; color: var(--color-primary); font-family: monospace;">1,284 accounts</span>
+                </div>
+                <input type="range" id="simTargetPool" class="dark-range-slider" min="100" max="1284" step="10" value="1284">
+                <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: #94a3b8; margin-top: 0.2rem;">
+                  <span>100 accounts</span>
+                  <span>Max Pool (1,284)</span>
+                </div>
+              </div>
+
+              <!-- Slider 2: Target Save Rate -->
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                  <label for="simSaveRate" style="font-size: 0.82rem; font-weight: 700; color: var(--text-primary);">Estimated Campaign Save Rate</label>
+                  <span id="simSaveRateVal" style="font-size: 0.85rem; font-weight: 800; color: var(--accent-emerald); font-family: monospace;">25%</span>
+                </div>
+                <input type="range" id="simSaveRate" class="dark-range-slider" min="5" max="50" step="1" value="25">
+                <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: #94a3b8; margin-top: 0.2rem;">
+                  <span>Conservative (5%)</span>
+                  <span>Optimistic (50%)</span>
+                </div>
+              </div>
+
+              <!-- Slider 3: Campaign Cost Per Customer -->
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                  <label for="simCostPerCust" style="font-size: 0.82rem; font-weight: 700; color: var(--text-primary);">Intervention Cost Per Customer</label>
+                  <span id="simCostPerCustVal" style="font-size: 0.85rem; font-weight: 800; color: var(--color-tertiary); font-family: monospace;">₹450</span>
+                </div>
+                <input type="range" id="simCostPerCust" class="dark-range-slider" min="100" max="1500" step="50" value="450">
+                <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: #94a3b8; margin-top: 0.2rem;">
+                  <span>₹100 (Digital/SMS)</span>
+                  <span>₹1,500 (Executive Gift)</span>
+                </div>
+              </div>
+
+              <!-- Slider 4: Monthly Fee per Saved Customer -->
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                  <label for="simMonthlyCharge" style="font-size: 0.82rem; font-weight: 700; color: var(--text-primary);">Average Monthly Fee</label>
+                  <span id="simMonthlyChargeVal" style="font-size: 0.85rem; font-weight: 800; color: var(--color-tertiary); font-family: monospace;">₹64.76</span>
+                </div>
+                <input type="range" id="simMonthlyCharge" class="dark-range-slider" min="30" max="120" step="1" value="65">
+                <div style="display: flex; justify-content: space-between; font-size: 0.7rem; color: #94a3b8; margin-top: 0.2rem;">
+                  <span>₹30/mo</span>
+                  <span>₹120/mo</span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Calculated Economic KPI Output Display -->
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+              
+              <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                
+                <div class="ticker-box" style="background: #ffffff; padding: 1.15rem; border-radius: var(--radius-md); border: 1.5px solid rgba(6, 35, 18, 0.08);">
+                  <div class="ticker-label-row">
+                    <span class="ticker-label">Subscribers Rescued</span>
+                    <span class="ticker-mini-badge">Volume</span>
+                  </div>
+                  <div class="ticker-big-val" id="outSavedCount" style="color: var(--accent-emerald); font-size: 1.75rem;">321</div>
+                  <div class="ticker-subtext">Retained active accounts</div>
+                </div>
+
+                <div class="ticker-box" style="background: #ffffff; padding: 1.15rem; border-radius: var(--radius-md); border: 1.5px solid rgba(6, 35, 18, 0.08);">
+                  <div class="ticker-label-row">
+                    <span class="ticker-label">Campaign Budget</span>
+                    <span class="ticker-mini-badge">Cost</span>
+                  </div>
+                  <div class="ticker-big-val" id="outTotalCost" style="color: var(--accent-rose); font-size: 1.75rem;">₹5,77,800</div>
+                  <div class="ticker-subtext">Total outreach investment</div>
+                </div>
+
+                <div class="ticker-box" style="background: #ffffff; padding: 1.15rem; border-radius: var(--radius-md); border: 1.5px solid rgba(6, 35, 18, 0.08);">
+                  <div class="ticker-label-row">
+                    <span class="ticker-label">Gross Revenue Saved</span>
+                    <span class="ticker-mini-badge">12 Months</span>
+                  </div>
+                  <div class="ticker-big-val" id="outGrossRevenue" style="color: var(--color-primary); font-size: 1.75rem;">₹9,97,815</div>
+                  <div class="ticker-subtext">Annual recurring billing saved</div>
+                </div>
+
+                <div class="ticker-box" style="background: #ffffff; padding: 1.15rem; border-radius: var(--radius-md); border: 1.5px solid rgba(6, 35, 18, 0.08);">
+                  <div class="ticker-label-row">
+                    <span class="ticker-label">Net ROI Ratio</span>
+                    <span class="ticker-mini-badge">Multiple</span>
+                  </div>
+                  <div class="ticker-big-val" id="outRoiMultiple" style="color: var(--accent-emerald); font-size: 1.75rem;">1.73x</div>
+                  <div class="ticker-subtext">Net return on capital spent</div>
+                </div>
+
+              </div>
+
+              <!-- Net Value Banner with Ratio Bar -->
+              <div style="background: #f0fdf4; border: 1.5px solid #bbf7d0; border-radius: var(--radius-md); padding: 1.25rem;">
+                <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem;">
+                  <span style="font-size: 0.85rem; font-weight: 700; color: #166534;">Net Annual Economic Value Preserved:</span>
+                  <span id="outNetProfit" style="font-size: 1.45rem; font-weight: 800; color: #15803d; font-family: monospace;">₹4,20,015</span>
+                </div>
+                <div style="font-size: 0.78rem; color: #166534; line-height: 1.5; margin-bottom: 0.85rem;">
+                  Every ₹1 spent on targeted retention yields <strong id="outYieldPerRupee">₹1.73</strong> in net preserved revenue after covering all campaign incentive costs.
+                </div>
+                <!-- Progress meter -->
+                <div style="background: #dcfce7; border-radius: var(--radius-pill); height: 10px; overflow: hidden; display: flex;">
+                  <div id="meterCost" style="background: var(--accent-rose); width: 58%; height: 100%; transition: width 0.25s ease;" title="Intervention Cost"></div>
+                  <div id="meterProfit" style="background: var(--accent-emerald); width: 42%; height: 100%; transition: width 0.25s ease;" title="Net Saved Value"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.7rem; margin-top: 0.35rem; color: #475569;">
+                  <span>■ Campaign Cost: <span id="labelMeterCost">₹5,77,800</span></span>
+                  <span>■ Net Profit: <span id="labelMeterProfit">₹4,20,015</span></span>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Redesigned Executive Customer Directory Callout Banner -->
+        <div class="directory-callout-card">
+          <div class="directory-callout-left">
+            <div class="directory-callout-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <div class="directory-callout-text">
+              <div class="directory-callout-badges">
+                <span class="welcome-pill-badge" style="font-size: 0.72rem; padding: 0.2rem 0.55rem;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 12px; height: 12px;">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                  <span>Real-Time Directory</span>
+                </span>
+                <span class="welcome-pill-badge" style="font-size: 0.72rem; padding: 0.2rem 0.55rem;">
+                  <span>7,043 Accounts</span>
+                </span>
+              </div>
+              <h3 class="directory-callout-title">
+                Looking For Individual Customer Accounts?
+              </h3>
+              <p class="directory-callout-desc">
+                Browse, search, sort, and paginate through the complete directory of 7,043 subscriber records with calculated risk scores, billing profiles, and tailored retention playbooks.
+              </p>
+            </div>
+          </div>
+          <div class="directory-callout-right">
+            <a href="customers.html" class="directory-callout-btn">
+              <span>Open Customer Directory</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 15px; height: 15px;">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </main>
+
+    </div>
+
+  </div>
+
+  <script src="js/user-profile.js"></script>
+  <script>
+    // Retention Campaign ROI Simulator
+    function updateRetentionSim() {
+      const targetPool = parseInt(document.getElementById('simTargetPool')?.value || '1284', 10);
+      const saveRatePct = parseInt(document.getElementById('simSaveRate')?.value || '25', 10);
+      const costPerCust = parseInt(document.getElementById('simCostPerCust')?.value || '450', 10);
+      const monthlyCharge = parseFloat(document.getElementById('simMonthlyCharge')?.value || '64.76');
+
+      // Update labels
+      const targetPoolVal = document.getElementById('simTargetPoolVal');
+      const saveRateVal = document.getElementById('simSaveRateVal');
+      const costPerCustVal = document.getElementById('simCostPerCustVal');
+      const monthlyChargeVal = document.getElementById('simMonthlyChargeVal');
+
+      if (targetPoolVal) targetPoolVal.innerText = targetPool.toLocaleString('en-IN') + ' accounts';
+      if (saveRateVal) saveRateVal.innerText = saveRatePct + '%';
+      if (costPerCustVal) costPerCustVal.innerText = '₹' + costPerCust.toLocaleString('en-IN');
+      if (monthlyChargeVal) monthlyChargeVal.innerText = '₹' + monthlyCharge.toFixed(2);
+
+      const savedCount = Math.round(targetPool * (saveRatePct / 100));
+      const totalCost = targetPool * costPerCust;
+      const annualGrossRevenue = Math.round(savedCount * monthlyCharge * 12);
+      const netProfit = annualGrossRevenue - totalCost;
+      const roiMultiple = totalCost > 0 ? (annualGrossRevenue / totalCost).toFixed(2) : '0';
+
+      const savedCountEl = document.getElementById('outSavedCount');
+      const totalCostEl = document.getElementById('outTotalCost');
+      const grossRevenueEl = document.getElementById('outGrossRevenue');
+      const roiMultipleEl = document.getElementById('outRoiMultiple');
+
+      if (savedCountEl) savedCountEl.innerText = savedCount.toLocaleString('en-IN');
+      if (totalCostEl) totalCostEl.innerText = '₹' + totalCost.toLocaleString('en-IN');
+      if (grossRevenueEl) grossRevenueEl.innerText = '₹' + annualGrossRevenue.toLocaleString('en-IN');
+      if (roiMultipleEl) roiMultipleEl.innerText = roiMultiple + 'x';
+      
+      const netProfitEl = document.getElementById('outNetProfit');
+      if (netProfitEl) {
+        if (netProfit >= 0) {
+          netProfitEl.innerText = '₹' + netProfit.toLocaleString('en-IN');
+          netProfitEl.style.color = '#15803d';
+        } else {
+          netProfitEl.innerText = '-₹' + Math.abs(netProfit).toLocaleString('en-IN');
+          netProfitEl.style.color = '#dc2626';
+        }
+      }
+
+      const yieldEl = document.getElementById('outYieldPerRupee');
+      if (yieldEl) {
+        yieldEl.innerText = '₹' + roiMultiple;
+      }
+
+      // Visual meter calculation
+      const totalBar = Math.max(totalCost + Math.max(0, netProfit), 1);
+      const costPct = Math.min(100, Math.max(5, Math.round((totalCost / totalBar) * 100)));
+      const profitPct = 100 - costPct;
+
+      const meterCost = document.getElementById('meterCost');
+      const meterProfit = document.getElementById('meterProfit');
+      if (meterCost) meterCost.style.width = costPct + '%';
+      if (meterProfit) meterProfit.style.width = profitPct + '%';
+
+      const labelMeterCost = document.getElementById('labelMeterCost');
+      const labelMeterProfit = document.getElementById('labelMeterProfit');
+      if (labelMeterCost) labelMeterCost.innerText = '₹' + totalCost.toLocaleString('en-IN');
+      if (labelMeterProfit) labelMeterProfit.innerText = '₹' + (netProfit > 0 ? netProfit.toLocaleString('en-IN') : '0');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const inputs = ['simTargetPool', 'simSaveRate', 'simCostPerCust', 'simMonthlyCharge'];
+      inputs.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', updateRetentionSim);
+      });
+      updateRetentionSim();
+    });
+  </script>
+</body>
+</html>

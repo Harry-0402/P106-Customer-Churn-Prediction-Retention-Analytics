@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Profile & Background | SnackRush Foods</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <a href="index.html" class="brand-wrapper">
+        <div class="brand-symbol">SR</div>
+        <span class="brand-text-title">SnackRush</span>
+      </a>
+
+      <!-- Navigation Menu -->
+      <ul class="sidebar-nav">
+        <li>
+          <a href="index.html" class="nav-item-link">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>
+              </svg>
+            </span>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="company.html" class="nav-item-link active">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18"/><path d="M3 7v14"/><path d="M21 7v14"/><path d="M9 21V11h6v10"/><path d="M7 3h10a2 2 0 0 1 2 2v2H5V5a2 2 0 0 1 2-2z"/>
+              </svg>
+            </span>
+            <span>Company Profile</span>
+            <span class="badge-tag-mini">FMCG</span>
+          </a>
+        </li>
+        <li>
+          <a href="analytics.html" class="nav-item-link">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>
+              </svg>
+            </span>
+            <span>Churn Drivers</span>
+          </a>
+        </li>
+        <li>
+          <a href="prediction.html" class="nav-item-link">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </span>
+            <span>Risk Simulator</span>
+            <span class="badge-tag-mini">ML</span>
+          </a>
+        </li>
+        <li>
+          <a href="retention.html" class="nav-item-link">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/>
+              </svg>
+            </span>
+            <span>Retention Playbook</span>
+          </a>
+        </li>
+        <li>
+          <a href="customers.html" class="nav-item-link">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </span>
+            <span>Customer Explorer</span>
+            <span class="badge-tag-mini">Live</span>
+          </a>
+        </li>
+        <li>
+          <a href="about.html" class="nav-item-link">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/>
+              </svg>
+            </span>
+            <span>Documentation</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Sidebar Bottom Card -->
+      <div class="sidebar-bottom-card">
+        <div class="sidebar-bottom-title">Enterprise System</div>
+        <div class="sidebar-bottom-desc">
+          SnackRush RetainX® intelligence platform serving <strong>7,043 commercial accounts</strong>.
+        </div>
+        <a href="customers.html" class="btn-glowing-action" style="width: 100%; justify-content: center; font-size: 0.74rem; padding: 0.4rem 0.65rem;">
+          <span>Explore Directory</span>
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>
+
+      <!-- User Profile Badge -->
+      <div class="sidebar-user-card" title="Click to update Google Email account" onclick="UserProfile.promptChangeEmail()">
+        <div class="user-avatar-circle header-avatar-initials">HC</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name header-user-name">Harish Chavan</div>
+          <div class="sidebar-user-email">harish.chavan@gmail.com</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Container -->
+    <div class="app-main">
+
+      <!-- Viewport Body -->
+      <main class="content-body">
+
+        <!-- Welcome Hero Banner -->
+        <div class="welcome-hero-card">
+          <div class="welcome-hero-left">
+            <div class="welcome-badges-row">
+              <span class="welcome-pill-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 21h18"/><path d="M3 7v14"/><path d="M21 7v14"/><path d="M9 21V11h6v10"/><path d="M7 3h10a2 2 0 0 1 2 2v2H5V5a2 2 0 0 1 2-2z"/>
+                </svg>
+                <span>SnackRush Foods Pvt. Ltd.</span>
+              </span>
+              <span class="welcome-pill-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <span>Founded 2021 • FMCG Sector</span>
+              </span>
+            </div>
+            <h1 class="welcome-hero-title">
+              Company Profile &amp; Strategic Journey
+            </h1>
+            <p class="welcome-hero-subtitle">
+              The evolution of SnackRush from a regional snack manufacturer to an Indian FMCG enterprise, and how data-driven customer churn analytics safeguards sustainable growth.
+            </p>
+          </div>
+
+          <div class="welcome-hero-right">
+            <a href="index.html" class="welcome-cta-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>
+              </svg>
+              <span>View Live Dashboard</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 4 Snapshot Metric Cards -->
+        <div class="stat-ticker-row" style="margin-bottom: 2rem; border-top: none; padding-top: 0;">
+          <div class="ticker-box">
+            <div class="ticker-label-row">
+              <span class="ticker-label">Founding Year</span>
+              <span class="ticker-mini-badge">Heritage</span>
+            </div>
+            <div class="ticker-big-val" style="color: var(--color-primary);">2021</div>
+            <div class="ticker-subtext">5 Years of market presence</div>
+          </div>
+
+          <div class="ticker-box">
+            <div class="ticker-label-row">
+              <span class="ticker-label">Active Account Pool</span>
+              <span class="ticker-mini-badge">Network</span>
+            </div>
+            <div class="ticker-big-val" style="color: var(--accent-emerald);">7,043</div>
+            <div class="ticker-subtext">Retailers &amp; subscribers audited</div>
+          </div>
+
+          <div class="ticker-box">
+            <div class="ticker-label-row">
+              <span class="ticker-label">2024 Flagship Launch</span>
+              <span class="ticker-mini-badge">Innovation</span>
+            </div>
+            <div class="ticker-big-val" style="color: var(--color-tertiary);">4 Flavours</div>
+            <div class="ticker-subtext">Healthy Seeds Mix product line</div>
+          </div>
+
+          <div class="ticker-box">
+            <div class="ticker-label-row">
+              <span class="ticker-label">Annual Revenue Protected</span>
+              <span class="ticker-mini-badge">Net ROI</span>
+            </div>
+            <div class="ticker-big-val" style="color: var(--color-primary);">₹4,17,392</div>
+            <div class="ticker-subtext">Safeguarded via RetainX® models</div>
+          </div>
+        </div>
+
+        <!-- Executive Story Section -->
+        <div class="chart-panel-card" style="margin-bottom: 2rem;">
+          <div class="chart-panel-header">
+            <div>
+              <div class="chart-panel-title">1. Executive Background &amp; Strategic Context</div>
+              <div class="chart-panel-sub">Understanding SnackRush's market expansion, supply-chain evolution, and customer retention needs</div>
+            </div>
+            <span class="badge-neon badge-neon-emerald">Indian FMCG Sector</span>
+          </div>
+
+          <div style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.7; display: flex; flex-direction: column; gap: 1rem;">
+            <p style="margin: 0;">
+              <strong>SnackRush</strong> is an Indian Fast-Moving Consumer Goods (FMCG) enterprise established in <strong>2021</strong>, specializing in modern packaged snacks and nutritious ready-to-eat foods. Founded with a modest production facility and an initial catalog centered on traditional favorites—including potato chips, gourmet namkeen, and crunchy popcorn—the enterprise steadily expanded its manufacturing infrastructure, retailer network, and geographic reach across Tier-1 and Tier-2 Indian cities.
+            </p>
+            <p style="margin: 0;">
+              As SnackRush grew, managing commercial relationships became progressively complex. While the company's manufacturing and distribution footprint scaled, customer purchasing behavior grew increasingly competitive and price-sensitive. Losing retail distribution partners and subscription accounts (customer churn) directly causes substantial recurring revenue loss—putting over <strong>₹1,39,130 in monthly subscription revenue at risk</strong> during peak market friction.
+            </p>
+            <p style="margin: 0;">
+              To address this challenge, SnackRush commissioned the <strong>RetainX® Customer Retention &amp; Churn Analytics Platform</strong>. This system continuously monitors <strong>7,043 commercial subscriber and retail accounts</strong>, applying machine learning algorithms to predict churn probability, identify attrition drivers, and trigger timely commercial retention playbooks before accounts discontinue orders.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Year-by-Year Strategic Journey (2021 - 2026) -->
+        <div class="chart-panel-card" style="margin-bottom: 2rem;">
+          <div class="chart-panel-header">
+            <div>
+              <div class="chart-panel-title">2. Year-by-Year Strategic Evolution (2021 – 2026)</div>
+              <div class="chart-panel-sub">Examining SnackRush's historical growth phases across Sales, Customer Churn, and Workforce Operations</div>
+            </div>
+            <span class="badge-neon badge-neon-purple">Strategic Timeline</span>
+          </div>
+
+          <div class="timeline-track">
+
+            <!-- 2021 Milestone -->
+            <div class="timeline-milestone-card">
+              <div class="timeline-milestone-header">
+                <div style="display: flex; align-items: center;">
+                  <span class="timeline-year-badge">2021</span>
+                  <span class="timeline-phase-title">Starting Phase — Market Entry &amp; Foundation</span>
+                </div>
+                <span class="asset-card-badge">Founding Year</span>
+              </div>
+              <p style="font-size: 0.84rem; color: var(--text-secondary); line-height: 1.55; margin: 0 0 0.85rem 0;">
+                SnackRush commenced operations with a compact manufacturing facility and an introductory product catalog consisting of chips, namkeen, and popcorn. The initial focus centered on establishing basic supply lines and local retail presence.
+              </p>
+              <div class="timeline-lens-grid">
+                <div class="timeline-lens-box">
+                  <div class="lens-title-row">
+                    <span class="lens-title">Sales &amp; Demand</span>
+                    <span class="badge-neon badge-neon-purple" style="font-size: 0.65rem;">Nascent</span>
+                  </div>
+                  <div class="lens-content">Low, gradual order volumes; baseline demand patterns were still emerging and unpredictable across local stores.</div>
+                </div>
+                <div class="timeline-lens-box churn-focus">
+                  <div class="lens-title-row">
+                    <span class="lens-title">Customers &amp; Churn (Our Focus)</span>
+                    <span class="badge-neon badge-neon-rose" style="font-size: 0.65rem;">Elevated Churn</span>
+                  </div>
+                  <div class="lens-content">Small customer base; lower initial loyalty as trial consumers and new retailers experimented without long-term commitment.</div>
+                </div>
+                <div class="timeline-lens-box">
+                  <div class="lens-title-row">
+                    <span class="lens-title">Workforce &amp; Operations</span>
+                    <span class="badge-neon badge-neon-purple" style="font-size: 0.65rem;">Startup Team</span>
+                  </div>
+                  <div class="lens-content">Lean operational crew navigating startup ambiguity; foundational processes established across mixing and packing.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2022 Milestone -->
+            <div class="timeline-milestone-card">
+              <div class="timeline-milestone-header">
+                <div style="display: flex; align-items: center;">
+                  <span class="timeline-year-badge">2022</span>
+                  <span class="timeline-phase-title">Expansion Phase — Geographic Footprint</span>
+                </div>
+                <span class="asset-card-badge">Network Growth</span>
+              </div>
+              <p style="font-size: 0.84rem; color: var(--text-secondary); line-height: 1.55; margin: 0 0 0.85rem 0;">
+                The enterprise expanded its sales footprint into adjacent regional cities and retail chains, onboarding regional stockists and independent convenience stores.
+              </p>
+              <div class="timeline-lens-grid">
+                <div class="timeline-lens-box">
+                  <div class="lens-title-row">
+                    <span class="lens-title">Sales &amp; Demand</span>
+                    <span class="badge-neon badge-neon-emerald" style="font-size: 0.65rem;">Accelerating</span>
+                  </div>
+                  <div class="lens-content">Sales grew steadily; repeat wholesale orders established predictable replenishment rhythms across expanded routes.</div>
+                </div>
+                <div class="timeline-lens-box churn-focus">
+                  <div class="lens-title-row">
+                    <span class="lens-title">Customers &amp; Churn (Our Focus)</span>
+                    <span class="badge-neon badge-neon-amber" style="font-size: 0.65rem;">Stabilizing</span>
+                  </div>
+                  <div class="lens-content">Customer base scaled significantly; retailer churn began leveling off as brand recognition strengthened in regional markets.</div>
+                </div>
+                <div class="timeline-lens-box">
+                  <div class="lens-title-row">
+                    <span class="lens-title">Workforce &amp; Operations</span>
+                    <span class="badge-neon badge-neon-purple" style="font-size: 0.65rem;">Hiring Scale</span>
+                  </div>
+                  <div class="lens-content">Expanded field sales and distribution crews to handle inventory dispatches and retailer relationship management.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2023 Milestone -->
+            <div class="timeline-milestone-card">
+              <div class="timeline-milestone-header">
+                <div style="display: flex; align-items: center;">
+                  <span class="timeline-year-badge">2023</span>
+                  <span class="timeline-phase-title">Growth Phase — Omnichannel Distribution</span>
+                </div>
+                <span class="asset-card-badge">Volume Surge</span>
+              </div>
+              <p style="font-size: 0.84rem; color: var(--text-secondary); line-height: 1.55; margin: 0 0 0.85rem 0;">
+                SnackRush achieved rapid growth by penetrating supermarkets, institutional buyers, quick-commerce platforms, and recurring Direct-to-Consumer snack subscriptions.
+              </p>
+              <div class="timeline-lens-grid">
+                <div class="timeline-lens-box">
+                  <div class="lens-title-row">
+                    <span class="lens-title">Sales &amp; Demand</span>
+                    <span class="badge-neon badge-neon-emerald" style="font-size: 0.65rem;">Rapid Growth</span>
+                  </div>
+                  <div class="lens-content">Highest order volume velocity to date; seasonal festival spikes and high distributor re-order rates across product tiers.</div>
+                </div>
+                <div class="timeline-lens-box churn-focus">
+                  <div class="lens-title-row">
+                    <span class="lens-title">Customers &amp; Churn (Our Focus)</span>
+                    <span class="badge-neon badge-neon-amber" style="font-size: 0.65rem;">Switching Risk</span>
+                  </div>
+                  <div class="lens-content">Large influx of new subscribers and retail accounts; competitor counter-promotions began triggering early customer switching.</div>
+                </div>
+                <div class="timeline-lens-box">
+                  <div class="lens-title-row">
+                    <span class="lens-title">Workforce &amp; Operations</span>
+                    <span class="badge-neon badge-neon-rose" style="font-size: 0.65rem;">Capacity Strain</span>
+                  </div>
+                  <div class="lens-content">Significant headcount increase; fast expansion introduced operational workload pressures across logistics and packing lines.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2024 Milestone (Flagship Innovation) -->
+            <div class="timeline-milestone-card" style="border: 2px solid var(--color-primary); background: linear-gradient(180deg, #ffffff 0%, #f7fbf8 100%);">
+              <div class="timeline-milestone-header">
+                <div style="display: flex; align-items: center;">
+                  <span class="timeline-year-badge" style="background: var(--color-primary);">2024</span>
+                  <span class="timeline-phase-title">New Product Phase — Healthy Seeds Mix Launch</span>
+                </div>
+                <span class="company-hero-badge-fmcg">Key Analytical Event</span>
+              </div>
+              <p style="font-size: 0.84rem; color: var(--text-secondary); line-height: 1.55; margin: 0 0 0.85rem 0;">
+                <strong>Major Product Diversification:</strong> SnackRush strategically entered the high-growth wellness snacking market by launching its landmark <strong>Healthy Seeds Mix</strong> across four distinct flavours: <em>Classic Salted, Peri-Peri, Tangy Masala, and Mint &amp; Herbs</em>. This created a lucrative second demand stream alongside heritage snacks.
+              </p>
+              <div class="timeline-lens-grid">
+                <div class="timeline-lens-box">
+                  <div class="lens-title-row">
+                    <span class="lens-title">Sales &amp; Demand</span>
+                    <span class="badge-neon badge-neon-emerald" style="font-size: 0.65rem;">New Demand Curve</span>
+                  </div>
+                  <div class="lens-content">Healthy Seeds Mix created immediate demand uplift, producing new seasonal buying trends and premium price-point velocity.</div>
+                </div>
+                <div class="timeline-lens-box churn-focus">
+                  <div class="lens-title-row">
+                    <span class="lens-title">Customers &amp; Churn (Our Focus)</span>
+                    <span class="badge-neon badge-neon-emerald" style="font-size: 0.65rem;">Cross-Selling Boost</span>
+                  </div>
+                  <div class="lens-content">Attracted health-conscious subscribers and upscale supermarket partners; existing customers cross-purchased the new product line.</div>
+                </div>
+                <div class="timeline-lens-box">
+                  <div class="lens-title-row">
+                    <span class="lens-title">Workforce &amp; Operations</span>
+                    <span class="badge-neon badge-neon-purple" style="font-size: 0.65rem;">Specialized Roles</span>
+                  </div>
+                  <div class="lens-content">Recruited dedicated teams for clean roasting, specialized airtight packaging, and food-grade quality certification.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2025 Milestone -->
+            <div class="timeline-milestone-card">
+              <div class="timeline-milestone-header">
+                <div style="display: flex; align-items: center;">
+                  <span class="timeline-year-badge" style="background: var(--accent-rose);">2025</span>
+                  <span class="timeline-phase-title">Challenging Phase — Input Cost Pressure &amp; Churn Surge</span>
+                </div>
+                <span class="asset-card-badge" style="color: var(--accent-rose); border-color: #fecdd3; background: #fff1f2;">Critical Inflection</span>
+              </div>
+              <p style="font-size: 0.84rem; color: var(--text-secondary); line-height: 1.55; margin: 0 0 0.85rem 0;">
+                Macroeconomic headwinds, surging raw-material prices (edible oils and premium seeds), and fierce regional price competition slowed growth rates, putting intense pressure on operating margins and testing retailer loyalty.
+              </p>
+              <div class="timeline-lens-grid">
+                <div class="timeline-lens-box">
+                  <div class="lens-title-row">
+                    <span class="lens-title">Sales &amp; Demand</span>
+                    <span class="badge-neon badge-neon-amber" style="font-size: 0.65rem;">Growth Deceleration</span>
+                  </div>
+                  <div class="lens-content">Sales continued growing but at a noticeably slower pace; certain premium SKUs experienced inventory accumulation.</div>
+                </div>
+                <div class="timeline-lens-box churn-focus">
+                  <div class="lens-title-row">
+                    <span class="lens-title">Customers &amp; Churn (Our Focus)</span>
+                    <span class="badge-neon badge-neon-rose" style="font-size: 0.65rem;">Peak Attrition (26.5%)</span>
+                  </div>
+                  <div class="lens-content">Price-sensitive accounts and month-to-month retailers switched to competitors. Churn reached 26.54%, threatening ₹1,39,130 in monthly subscription billing.</div>
+                </div>
+                <div class="timeline-lens-box">
+                  <div class="lens-title-row">
+                    <span class="lens-title">Workforce &amp; Operations</span>
+                    <span class="badge-neon badge-neon-rose" style="font-size: 0.65rem;">Attrition Risk</span>
+                  </div>
+                  <div class="lens-content">Margin pressures and organizational restructuring elevated employee turnover, highlighting the need for workforce analytics.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2026 Milestone -->
+            <div class="timeline-milestone-card" style="border: 2px solid var(--accent-emerald); background: #ffffff;">
+              <div class="timeline-milestone-header">
+                <div style="display: flex; align-items: center;">
+                  <span class="timeline-year-badge" style="background: var(--accent-emerald);">2026</span>
+                  <span class="timeline-phase-title">Stabilisation Phase — Data-Driven Intelligence &amp; RetainX®</span>
+                </div>
+                <span class="company-hero-badge-fmcg" style="background: #ecfdf5; color: #065f46; border-color: #a7f3d0;">Active Horizon</span>
+              </div>
+              <p style="font-size: 0.84rem; color: var(--text-secondary); line-height: 1.55; margin: 0 0 0.85rem 0;">
+                SnackRush transformed its decision-making by transitioning from reactive intuition to predictive machine learning analytics. Deploying RetainX® stabilized customer relationships and restored operating profitability.
+              </p>
+              <div class="timeline-lens-grid">
+                <div class="timeline-lens-box">
+                  <div class="lens-title-row">
+                    <span class="lens-title">Sales &amp; Demand</span>
+                    <span class="badge-neon badge-neon-emerald" style="font-size: 0.65rem;">Optimized Inventory</span>
+                  </div>
+                  <div class="lens-content">Time-series forecasting models accurately align production batching with retail replenishment, preventing overstocking and wastage.</div>
+                </div>
+                <div class="timeline-lens-box churn-focus">
+                  <div class="lens-title-row">
+                    <span class="lens-title">Customers &amp; Churn (Our Focus)</span>
+                    <span class="badge-neon badge-neon-emerald" style="font-size: 0.65rem;">80.2% Detection Recall</span>
+                  </div>
+                  <div class="lens-content">RetainX® flags high-risk accounts before cancellation. Prescribed playbooks and contract incentives protect ₹4,17,392 in annual revenue.</div>
+                </div>
+                <div class="timeline-lens-box">
+                  <div class="lens-title-row">
+                    <span class="lens-title">Workforce &amp; Operations</span>
+                    <span class="badge-neon badge-neon-emerald" style="font-size: 0.65rem;">Workforce Stability</span>
+                  </div>
+                  <div class="lens-content">Optimized shift scheduling and proactive human resources retention planning reduce unnecessary manufacturing turnover.</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Redesigned Product Portfolio Showcase (Replacing Image-2, Removing Image-1) -->
+        <div class="chart-panel-card" style="margin-bottom: 2rem;">
+          <div class="chart-panel-header">
+            <div>
+              <div class="chart-panel-title">3. SnackRush Packaged Foods Catalog &amp; Product Architecture</div>
+              <div class="chart-panel-sub">Portfolio breakdown spanning heritage everyday snack lines (2021) and the flagship Healthy Seeds Mix innovation (2024)</div>
+            </div>
+            <span class="badge-neon badge-neon-purple">4 Product Categories • 12+ SKUs</span>
+          </div>
+
+          <!-- Flagship Innovation Callout Banner -->
+          <div class="product-hero-callout">
+            <div class="product-hero-callout-text">
+              <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem;">
+                <span class="company-hero-badge-fmcg">Flagship Innovation (2024 Launch)</span>
+                <span class="badge-neon badge-neon-emerald">Superfood Snacking</span>
+              </div>
+              <div style="font-size: 0.95rem; font-weight: 800; color: var(--color-tertiary); margin-bottom: 0.2rem;">
+                Healthy Seeds Mix — Roasted Super-Seeds Collection
+              </div>
+              <div style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5;">
+                Strategically launched in 2024 to capture India's rapid shift toward clean, wholesome snacking. 100% slow-roasted pumpkin, sunflower, watermelon, and flax seeds seasoned with natural ingredients and zero artificial preservatives.
+              </div>
+            </div>
+            <div style="display: flex; gap: 0.6rem; align-items: center;">
+              <span class="asset-card-badge" style="background: #ffffff; padding: 0.35rem 0.75rem; font-weight: 700; color: var(--color-primary);">
+                High Plant Protein
+              </span>
+              <span class="asset-card-badge" style="background: #ffffff; padding: 0.35rem 0.75rem; font-weight: 700; color: var(--color-primary);">
+                Zero Trans-Fats
+              </span>
+            </div>
+          </div>
+
+          <!-- 4 Seeds Mix Flavour Cards (Redesigned) -->
+          <div class="product-showcase-grid" style="margin-bottom: 2rem;">
+
+            <!-- Flavour 1: Classic Salted -->
+            <div class="flavour-card-pro">
+              <div>
+                <div class="flavour-header-row">
+                  <div class="flavour-header-left">
+                    <div class="flavour-icon-box green">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+                      </svg>
+                    </div>
+                    <div class="flavour-title-block">
+                      <h4>Classic Salted</h4>
+                      <span>Himalayan Rock Salt</span>
+                    </div>
+                  </div>
+                  <span class="flavour-badge-tag green">● Original Blend</span>
+                </div>
+
+                <p class="flavour-desc-pro" style="margin-top: 0.85rem;">
+                  Slow-roasted <strong>pumpkin, sunflower, watermelon &amp; flax seeds</strong> seasoned with unrefined Himalayan pink salt for wholesome daily snacking.
+                </p>
+
+                <div class="flavour-tags-row" style="margin-top: 0.75rem;">
+                  <span class="flavour-chip">Zinc &amp; Magnesium Rich</span>
+                  <span class="flavour-chip">Daily Fitness Snacking</span>
+                </div>
+              </div>
+
+              <div class="flavour-meter-wrap">
+                <div class="flavour-meter-bar">
+                  <div class="flavour-meter-fill green" style="width: 78%;"></div>
+                </div>
+                <div class="flavour-footer-metrics">
+                  <span class="flavour-metric-val" style="color: var(--color-primary);">38.4% Repeat Orders</span>
+                  <span class="flavour-metric-sub">Top Retention Anchor</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Flavour 2: Peri-Peri -->
+            <div class="flavour-card-pro">
+              <div>
+                <div class="flavour-header-row">
+                  <div class="flavour-header-left">
+                    <div class="flavour-icon-box rose">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+                      </svg>
+                    </div>
+                    <div class="flavour-title-block">
+                      <h4>Peri-Peri Spice</h4>
+                      <span>African Bird's Eye Chili</span>
+                    </div>
+                  </div>
+                  <span class="flavour-badge-tag rose">● Bestseller</span>
+                </div>
+
+                <p class="flavour-desc-pro" style="margin-top: 0.85rem;">
+                  Bold, fiery chili blend with <strong>smoked paprika, garlic &amp; citrus tang</strong> crafted as a clean, protein-packed alternative to fried chips.
+                </p>
+
+                <div class="flavour-tags-row" style="margin-top: 0.75rem;">
+                  <span class="flavour-chip">High Plant Protein</span>
+                  <span class="flavour-chip">Millennial Favorite</span>
+                </div>
+              </div>
+
+              <div class="flavour-meter-wrap">
+                <div class="flavour-meter-bar">
+                  <div class="flavour-meter-fill rose" style="width: 94%;"></div>
+                </div>
+                <div class="flavour-footer-metrics">
+                  <span class="flavour-metric-val" style="color: var(--accent-rose);">#1 Retail Velocity</span>
+                  <span class="flavour-metric-sub">Modern Trade Leader</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Flavour 3: Tangy Masala -->
+            <div class="flavour-card-pro">
+              <div>
+                <div class="flavour-header-row">
+                  <div class="flavour-header-left">
+                    <div class="flavour-icon-box amber">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                      </svg>
+                    </div>
+                    <div class="flavour-title-block">
+                      <h4>Tangy Masala</h4>
+                      <span>Authentic Desi Chaat</span>
+                    </div>
+                  </div>
+                  <span class="flavour-badge-tag amber">● Regional Choice</span>
+                </div>
+
+                <p class="flavour-desc-pro" style="margin-top: 0.85rem;">
+                  Traditional street-style chaat seasoning blending <strong>dry mango (amchur), black salt &amp; roasted cumin</strong> across toasted seed kernels.
+                </p>
+
+                <div class="flavour-tags-row" style="margin-top: 0.75rem;">
+                  <span class="flavour-chip">Zero Deep Frying</span>
+                  <span class="flavour-chip">Family Snack Pack</span>
+                </div>
+              </div>
+
+              <div class="flavour-meter-wrap">
+                <div class="flavour-meter-bar">
+                  <div class="flavour-meter-fill amber" style="width: 86%;"></div>
+                </div>
+                <div class="flavour-footer-metrics">
+                  <span class="flavour-metric-val" style="color: var(--accent-amber);">High Re-order Depth</span>
+                  <span class="flavour-metric-sub">Kirana Network Anchor</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Flavour 4: Mint & Herbs -->
+            <div class="flavour-card-pro">
+              <div>
+                <div class="flavour-header-row">
+                  <div class="flavour-header-left">
+                    <div class="flavour-icon-box emerald">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                      </svg>
+                    </div>
+                    <div class="flavour-title-block">
+                      <h4>Mint &amp; Herbs</h4>
+                      <span>Mediterranean Blend</span>
+                    </div>
+                  </div>
+                  <span class="flavour-badge-tag emerald">● Premium Line</span>
+                </div>
+
+                <p class="flavour-desc-pro" style="margin-top: 0.85rem;">
+                  Refreshing <strong>spearmint, oregano &amp; wild thyme</strong> infused with cold-pressed olive oil for a calming afternoon executive desk bite.
+                </p>
+
+                <div class="flavour-tags-row" style="margin-top: 0.75rem;">
+                  <span class="flavour-chip">Low Glycemic Index</span>
+                  <span class="flavour-chip">Corporate Pantry</span>
+                </div>
+              </div>
+
+              <div class="flavour-meter-wrap">
+                <div class="flavour-meter-bar">
+                  <div class="flavour-meter-fill emerald" style="width: 74%;"></div>
+                </div>
+                <div class="flavour-footer-metrics">
+                  <span class="flavour-metric-val" style="color: #065f46;">+42% MoM Growth</span>
+                  <span class="flavour-metric-sub">B2B Corporate Choice</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Heritage Everyday Snack Lines (Established 2021) -->
+          <div style="padding-top: 1.5rem; border-top: 1.5px solid rgba(6, 35, 18, 0.08);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem; flex-wrap: wrap; gap: 0.5rem;">
+              <div>
+                <div style="font-size: 0.92rem; font-weight: 800; color: var(--color-tertiary);">
+                  Heritage Packaged Snack Lines (Established 2021)
+                </div>
+                <div style="font-size: 0.78rem; color: #64748b;">
+                  Core everyday high-volume snack categories that founded the SnackRush brand footprint
+                </div>
+              </div>
+              <span class="asset-card-badge">Foundation Catalog</span>
+            </div>
+
+            <div class="heritage-grid">
+              
+              <!-- Chips Panel -->
+              <div class="heritage-card">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                  <div style="font-weight: 800; font-size: 0.95rem; color: var(--color-tertiary);">Classic Potato Chips</div>
+                  <span class="asset-card-badge">Chips</span>
+                </div>
+                <div style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5;">
+                  Golden thinly-sliced farm-fresh potatoes kettle-cooked in cold-pressed oil with nitrogen-flushed protective packaging.
+                </div>
+                <div style="font-size: 0.75rem; color: #475569; background: #f8fafc; padding: 0.5rem 0.65rem; border-radius: var(--radius-sm); border: 1px solid #e2e8f0;">
+                  <strong>Flavours:</strong> Classic Salted, Cream &amp; Onion, Masala Punch<br>
+                  <strong>Pack Sizes:</strong> 30g Individual &amp; 80g Family Bag
+                </div>
+              </div>
+
+              <!-- Namkeen Panel -->
+              <div class="heritage-card">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                  <div style="font-weight: 800; font-size: 0.95rem; color: var(--color-tertiary);">Traditional Namkeen</div>
+                  <span class="asset-card-badge">Namkeen</span>
+                </div>
+                <div style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5;">
+                  Authentic heritage recipes prepared with moth dal, gram flour, roasted peanuts, and fragrant spice infusions.
+                </div>
+                <div style="font-size: 0.75rem; color: #475569; background: #f8fafc; padding: 0.5rem 0.65rem; border-radius: var(--radius-sm); border: 1px solid #e2e8f0;">
+                  <strong>Flavours:</strong> Bikaneri Bhujia, Khatta Meetha, Moong Dal<br>
+                  <strong>Pack Sizes:</strong> 150g Pouch &amp; 400g Sharing Tub
+                </div>
+              </div>
+
+              <!-- Popcorn Panel -->
+              <div class="heritage-card">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                  <div style="font-weight: 800; font-size: 0.95rem; color: var(--color-tertiary);">Gourmet Popcorn</div>
+                  <span class="asset-card-badge">Popcorn</span>
+                </div>
+                <div style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5;">
+                  Non-GMO mushroom corn kernels hot-air popped and coated in rich dairy butter and artisanal gourmet glazes.
+                </div>
+                <div style="font-size: 0.75rem; color: #475569; background: #f8fafc; padding: 0.5rem 0.65rem; border-radius: var(--radius-sm); border: 1px solid #e2e8f0;">
+                  <strong>Flavours:</strong> Golden Butter, French Cheddar, Salted Caramel<br>
+                  <strong>Pack Sizes:</strong> 60g Ready-to-Eat Pouch &amp; 100g Tub
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </main>
+
+    </div>
+
+  </div>
+
+  <script src="js/user-profile.js"></script>
+</body>
+</html>

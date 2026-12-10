@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RetainX® | Customer Account Risk Explorer</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <a href="index.html" class="brand-wrapper">
+        <div class="brand-symbol">SR</div>
+        <span class="brand-text-title">SnackRush</span>
+      </a>
+
+      <!-- Navigation Menu -->
+      <ul class="sidebar-nav">
+        <li>
+          <a href="index.html" class="nav-item-link">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>
+              </svg>
+            </span>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="company.html" class="nav-item-link">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18"/><path d="M3 7v14"/><path d="M21 7v14"/><path d="M9 21V11h6v10"/><path d="M7 3h10a2 2 0 0 1 2 2v2H5V5a2 2 0 0 1 2-2z"/>
+              </svg>
+            </span>
+            <span>Company Profile</span>
+            <span class="badge-tag-mini">FMCG</span>
+          </a>
+        </li>
+        <li>
+          <a href="analytics.html" class="nav-item-link">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+              </svg>
+            </span>
+            <span>Analytics</span>
+          </a>
+        </li>
+        <li>
+          <a href="prediction.html" class="nav-item-link">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </span>
+            <span>Risk Simulator</span>
+            <span class="badge-tag-mini">ML</span>
+          </a>
+        </li>
+        <li>
+          <a href="retention.html" class="nav-item-link">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/>
+              </svg>
+            </span>
+            <span>Retention Playbook</span>
+          </a>
+        </li>
+        <li>
+          <a href="customers.html" class="nav-item-link active">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </span>
+            <span>Customer Explorer</span>
+            <span class="badge-tag-mini">Live</span>
+          </a>
+        </li>
+        <li>
+          <a href="about.html" class="nav-item-link">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/>
+              </svg>
+            </span>
+            <span>Documentation</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Sidebar Bottom Card (Image 3) -->
+      <div class="sidebar-bottom-card">
+        <div class="sidebar-bottom-title">Live Customer Data</div>
+        <div class="sidebar-bottom-desc">
+          Analyzes individual customer risk levels and recommended retention actions.
+        </div>
+        <a href="prediction.html" class="btn-glowing-action" style="width: 100%; justify-content: center; font-size: 0.74rem; padding: 0.4rem 0.65rem;">
+          <span>Predict Churn</span>
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>
+
+      <!-- User Profile Badge (Moved from Header to below Image 3) -->
+      <div class="sidebar-user-card" title="Click to update Google Email account" onclick="UserProfile.promptChangeEmail()">
+        <div class="user-avatar-circle header-avatar-initials">HC</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name header-user-name">Harish Chavan</div>
+          <div class="sidebar-user-email">harish.chavan@gmail.com</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Container -->
+    <div class="app-main">
+
+      <!-- Viewport Body -->
+      <main class="content-body">
+
+        <!-- Hero Banner (Matching Image 2 Style) -->
+        <div class="welcome-hero-card">
+          <div class="welcome-hero-left">
+            <div class="welcome-badges-row">
+              <span class="welcome-pill-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <span>Customer Directory</span>
+              </span>
+              <span class="welcome-pill-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/>
+                </svg>
+                <span>7,043 Active Accounts</span>
+              </span>
+            </div>
+            <h1 class="welcome-hero-title">
+              Customer Account Explorer
+            </h1>
+            <p class="welcome-hero-subtitle">
+              Search, filter, and review individual customer risk scores, contract types, monthly charges, and tailored retention actions.
+            </p>
+          </div>
+
+          <div class="welcome-hero-right">
+            <a href="prediction.html" class="welcome-cta-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+              <span>Simulate Account</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 4 Metric Cards for Context -->
+        <div class="stat-ticker-row" style="margin-bottom: 1.5rem; border-top: none; padding-top: 0;">
+          <div class="ticker-box">
+            <div class="ticker-label-row">
+              <span class="ticker-label">Total Audited Pool</span>
+              <span class="ticker-mini-badge">Accounts</span>
+            </div>
+            <div class="ticker-big-val" style="color: var(--color-primary);">7,043</div>
+            <div class="ticker-subtext">Active customer directory</div>
+          </div>
+
+          <div class="ticker-box">
+            <div class="ticker-label-row">
+              <span class="ticker-label">Critical Attrition Pool</span>
+              <span class="ticker-mini-badge">&gt;65% Prob</span>
+            </div>
+            <div class="ticker-big-val" style="color: var(--accent-rose);">1,284</div>
+            <div class="ticker-subtext">Urgent intervention targets</div>
+          </div>
+
+          <div class="ticker-box">
+            <div class="ticker-label-row">
+              <span class="ticker-label">Average Monthly Fee</span>
+              <span class="ticker-mini-badge">Mean ARPU</span>
+            </div>
+            <div class="ticker-big-val" style="color: var(--color-tertiary);">₹64.76</div>
+            <div class="ticker-subtext">Recurring monthly charge</div>
+          </div>
+
+          <div class="ticker-box">
+            <div class="ticker-label-row">
+              <span class="ticker-label">Model Detection Recall</span>
+              <span class="ticker-mini-badge">Champion</span>
+            </div>
+            <div class="ticker-big-val" style="color: var(--accent-emerald);">80.2%</div>
+            <div class="ticker-subtext">True churner coverage</div>
+          </div>
+        </div>
+
+        <!-- Filterable Customer Records Table Card -->
+        <div class="chart-panel-card">
+          <div class="chart-panel-header">
+            <div>
+              <div class="chart-panel-title">Individual Account Directory & Risk Scoring</div>
+              <div class="chart-panel-sub" id="customerCountDisplay">Loading customer records...</div>
+            </div>
+            <span class="badge-neon badge-neon-purple">Real-Time Directory</span>
+          </div>
+
+          <!-- Filter Toolbar matching Style Guide -->
+          <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; margin-bottom: 1.25rem; align-items: center;">
+            <div style="flex: 1; min-width: 240px; position: relative; display: flex; align-items: center;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" style="position: absolute; left: 0.85rem; pointer-events: none;">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="text" id="searchCustomer" class="form-input-dark" placeholder="Search by Customer ID or Name..." style="padding-left: 2.35rem; border-radius: var(--radius-pill);">
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 0.45rem; background: #ffffff; padding: 0.3rem 0.75rem; border-radius: var(--radius-pill); border: 1.5px solid #d1d5db;">
+              <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-secondary);">Risk Tier:</span>
+              <select id="filterRiskTier" style="border: none; background: transparent; font-size: 0.78rem; font-weight: 600; color: var(--color-tertiary); cursor: pointer; outline: none;">
+                <option value="All">All Risk Tiers</option>
+                <option value="High">High Risk Only</option>
+                <option value="Medium">Medium Risk Only</option>
+                <option value="Low">Low Risk Only</option>
+              </select>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 0.45rem; background: #ffffff; padding: 0.3rem 0.75rem; border-radius: var(--radius-pill); border: 1.5px solid #d1d5db;">
+              <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-secondary);">Contract:</span>
+              <select id="filterContract" style="border: none; background: transparent; font-size: 0.78rem; font-weight: 600; color: var(--color-tertiary); cursor: pointer; outline: none;">
+                <option value="All">All Contracts</option>
+                <option value="Month-to-month">Month-to-month</option>
+                <option value="One year">One year</option>
+                <option value="Two year">Two year</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="modern-table-container">
+            <table class="modern-table">
+              <thead>
+                <tr>
+                  <th class="sortable-th" data-col="customer_id">Customer ID <span class="sort-indicator">⇅</span></th>
+                  <th class="sortable-th" data-col="name">Customer Name <span class="sort-indicator">⇅</span></th>
+                  <th class="sortable-th" data-col="tenure_months">Tenure <span class="sort-indicator">⇅</span></th>
+                  <th class="sortable-th" data-col="contract">Contract <span class="sort-indicator">⇅</span></th>
+                  <th class="sortable-th" data-col="monthly_charges">Monthly Fee <span class="sort-indicator">⇅</span></th>
+                  <th class="sortable-th" data-col="churn_probability">Risk Tier <span class="sort-indicator">⇅</span></th>
+                  <th>Prescribed Retention Playbook</th>
+                </tr>
+              </thead>
+              <tbody id="customerTableBody">
+                <!-- Dynamically populated via retention.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination Footer -->
+          <div id="tablePagination" class="table-pagination-footer"></div>
+        </div>
+
+      </main>
+
+    </div>
+
+  </div>
+
+  <script src="js/user-profile.js"></script>
+  <script src="js/retention.js"></script>
+</body>
+</html>

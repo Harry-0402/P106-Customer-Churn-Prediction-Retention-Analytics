@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RetainX® | Churn Drivers & Behavioral Analytics</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <a href="index.html" class="brand-wrapper">
+        <div class="brand-symbol">SR</div>
+        <span class="brand-text-title">SnackRush</span>
+      </a>
+
+      <ul class="sidebar-nav">
+        <li>
+          <a href="index.html" class="nav-item-link">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>
+              </svg>
+            </span>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="company.html" class="nav-item-link">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18"/><path d="M3 7v14"/><path d="M21 7v14"/><path d="M9 21V11h6v10"/><path d="M7 3h10a2 2 0 0 1 2 2v2H5V5a2 2 0 0 1 2-2z"/>
+              </svg>
+            </span>
+            <span>Company Profile</span>
+            <span class="badge-tag-mini">FMCG</span>
+          </a>
+        </li>
+        <li>
+          <a href="analytics.html" class="nav-item-link active">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>
+              </svg>
+            </span>
+            <span>Churn Drivers</span>
+          </a>
+        </li>
+        <li>
+          <a href="prediction.html" class="nav-item-link">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </span>
+            <span>Risk Simulator</span>
+            <span class="badge-tag-mini">ML</span>
+          </a>
+        </li>
+        <li>
+          <a href="retention.html" class="nav-item-link">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/>
+              </svg>
+            </span>
+            <span>Retention Playbook</span>
+          </a>
+        </li>
+        <li>
+          <a href="customers.html" class="nav-item-link">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </span>
+            <span>Customer Explorer</span>
+            <span class="badge-tag-mini">Live</span>
+          </a>
+        </li>
+        <li>
+          <a href="about.html" class="nav-item-link">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/>
+              </svg>
+            </span>
+            <span>Documentation</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- Sidebar Bottom Card (Image 3) -->
+      <div class="sidebar-bottom-card">
+        <div class="sidebar-bottom-title">Prediction Model</div>
+        <div class="sidebar-bottom-desc">
+          Evaluated on 1,409 customer test records. Achieved <strong>80.2% Detection Recall</strong>.
+        </div>
+        <a href="prediction.html" class="btn-glowing-action" style="width: 100%; justify-content: center; font-size: 0.75rem; padding: 0.45rem 0.75rem;">
+          <span>Predict Churn</span>
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>
+
+      <!-- User Profile Badge (Moved from Header to below Image 3) -->
+      <div class="sidebar-user-card" title="Click to update Google Email account" onclick="UserProfile.promptChangeEmail()">
+        <div class="user-avatar-circle header-avatar-initials">HC</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name header-user-name">Harish Chavan</div>
+          <div class="sidebar-user-email">harish.chavan@gmail.com</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Container -->
+    <div class="app-main">
+
+      <!-- Viewport Body -->
+      <main class="content-body">
+
+        <!-- Hero Banner (Matching Image 2 Style) -->
+        <div class="welcome-hero-card">
+          <div class="welcome-hero-left">
+            <div class="welcome-badges-row">
+              <span class="welcome-pill-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                </svg>
+                <span>Cohort Intelligence</span>
+              </span>
+              <span class="welcome-pill-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <span>7,043 Customer Records</span>
+              </span>
+            </div>
+            <h1 class="welcome-hero-title">
+              Churn Drivers & Cohort Analysis
+            </h1>
+            <p class="welcome-hero-subtitle">
+              Multi-variable feature correlation, contract sensitivity, and subscriber attrition patterns across customer segments.
+            </p>
+          </div>
+
+          <div class="welcome-hero-right">
+            <a href="prediction.html" class="welcome-cta-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+              <span>Simulate Account Risk</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Segmented Contract Filter Bar with Clear Label -->
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem; padding: 0.45rem 0.85rem; background: #ffffff; border: 1.5px solid rgba(6, 35, 18, 0.08); border-radius: var(--radius-pill); box-shadow: 0 1px 4px rgba(6, 35, 18, 0.03);">
+          <div style="display: flex; align-items: center; gap: 0.55rem;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+            </svg>
+            <span style="font-size: 0.8rem; font-weight: 700; color: var(--color-tertiary);">Filter Analysis By Contract:</span>
+          </div>
+
+          <div class="segmented-filter-bar" style="margin: 0; box-shadow: none; border: none; padding: 0;">
+            <button type="button" class="seg-filter-btn active" onclick="updateSegmentFilter(this, 'All')">All Contracts</button>
+            <button type="button" class="seg-filter-btn" onclick="updateSegmentFilter(this, 'Month-to-month')">Month-to-Month</button>
+            <button type="button" class="seg-filter-btn" onclick="updateSegmentFilter(this, 'One year')">One Year</button>
+            <button type="button" class="seg-filter-btn" onclick="updateSegmentFilter(this, 'Two year')">Two Year</button>
+          </div>
+        </div>
+
+        <!-- 4 Dark Chart Panels -->
+        <div class="charts-grid-2">
+
+          <!-- Chart 1: Ratio -->
+          <div class="chart-panel-card">
+            <div class="chart-panel-header">
+              <div>
+                <div class="chart-panel-title">Portfolio Attrition Ratio</div>
+                <div class="chart-panel-sub">Retained vs. discontinued subscriber records</div>
+              </div>
+              <span class="badge-neon badge-neon-purple">7,043 Accounts</span>
+            </div>
+            <div style="position: relative; height: 260px;">
+              <canvas id="churnDistributionChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 2: Contract Breakdown -->
+          <div class="chart-panel-card">
+            <div class="chart-panel-header">
+              <div>
+                <div class="chart-panel-title">Attrition by Contract Commitment</div>
+                <div class="chart-panel-sub">Comparing churn volumes across contract categories</div>
+              </div>
+              <span class="badge-neon badge-neon-rose">42.7% Month-to-month</span>
+            </div>
+            <div style="position: relative; height: 260px;">
+              <canvas id="contractChurnChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 3: Tenure Curve -->
+          <div class="chart-panel-card">
+            <div class="chart-panel-header">
+              <div>
+                <div class="chart-panel-title">Tenure Drop-Off Curve</div>
+                <div class="chart-panel-sub">Attrition probability decay across account lifecycle</div>
+              </div>
+              <span class="badge-neon badge-neon-rose">Year-1 Cliff</span>
+            </div>
+            <div style="position: relative; height: 260px;">
+              <canvas id="tenureCohortChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Chart 4: Payment Method -->
+          <div class="chart-panel-card">
+            <div class="chart-panel-header">
+              <div>
+                <div class="chart-panel-title">Attrition by Payment Mechanism</div>
+                <div class="chart-panel-sub">Electronic check manual billing vs automated billing</div>
+              </div>
+              <span class="badge-neon badge-neon-amber">45.3% E-Check Rate</span>
+            </div>
+            <div style="position: relative; height: 260px;">
+              <canvas id="paymentMethodChart"></canvas>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ML Model Performance Benchmark Table -->
+        <div class="chart-panel-card" style="margin-bottom: 2rem;">
+          <div class="chart-panel-header">
+            <div>
+              <div class="chart-panel-title">Supervised ML Algorithmic Benchmarks</div>
+              <div class="chart-panel-sub">Evaluated on 20% holdout test set (1,409 customer records)</div>
+            </div>
+            <span class="badge-neon badge-neon-emerald">Validated Champions</span>
+          </div>
+
+          <div class="modern-table-container">
+            <table class="modern-table">
+              <thead>
+                <tr>
+                  <th>Algorithm</th>
+                  <th>Architecture</th>
+                  <th>Accuracy</th>
+                  <th>Precision</th>
+                  <th>Recall</th>
+                  <th>F1-Score</th>
+                  <th>ROC-AUC</th>
+                  <th>Selection Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Logistic Regression</strong></td>
+                  <td>Linear Baseline</td>
+                  <td>80.3%</td>
+                  <td>65.4%</td>
+                  <td>54.8%</td>
+                  <td>0.596</td>
+                  <td>0.839</td>
+                  <td><span class="badge-neon badge-neon-purple">Baseline Benchmark</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Decision Tree (CART)</strong></td>
+                  <td>Rule-based Tree</td>
+                  <td>73.2%</td>
+                  <td>49.5%</td>
+                  <td>52.1%</td>
+                  <td>0.508</td>
+                  <td>0.665</td>
+                  <td><span class="badge-neon badge-neon-amber">Overfitting Prone</span></td>
+                </tr>
+                <tr style="background: rgba(20, 83, 45, 0.08); font-weight: 600;">
+                  <td><strong style="color: var(--color-primary);">Random Forest Classifier</strong></td>
+                  <td>Ensemble Bagging</td>
+                  <td>81.4%</td>
+                  <td>68.5%</td>
+                  <td style="color: var(--accent-emerald);"><strong>80.2%</strong></td>
+                  <td>0.739</td>
+                  <td style="color: var(--color-primary);"><strong>0.846</strong></td>
+                  <td><span class="badge-neon badge-neon-emerald">Selected Champion</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Gradient Boosting (XGBoost)</strong></td>
+                  <td>Gradient Boosted Trees</td>
+                  <td>80.9%</td>
+                  <td>67.1%</td>
+                  <td>78.4%</td>
+                  <td>0.723</td>
+                  <td>0.842</td>
+                  <td><span class="badge-neon badge-neon-purple">Alternative Model</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="margin-top: 1.25rem; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.6;">
+            <strong>Champion Model Selection Rationale:</strong> The Random Forest Classifier was chosen as the operational champion because of its superior <strong>Recall (80.2%)</strong>. Missing an at-risk churner costs ₹300–₹500 in lost lifetime value, making recall the primary business optimization metric.
+          </div>
+        </div>
+
+      </main>
+
+    </div>
+
+  </div>
+
+  <script src="js/charts.js"></script>
+  <script src="js/user-profile.js"></script>
+  <script>
+    function updateSegmentFilter(btn, category) {
+      document.querySelectorAll('.seg-filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      ChurnAnalytics.applyFilter(category);
+    }
+  </script>
+</body>
+</html>
