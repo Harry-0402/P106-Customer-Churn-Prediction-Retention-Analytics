@@ -126,23 +126,6 @@
         <!-- Redesigned Welcome Hero Banner (Matching Image 1 Design Style) -->
         <div class="welcome-hero-card">
           <div class="welcome-hero-left">
-            <div class="welcome-badges-row">
-              <span class="welcome-pill-badge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
-                </svg>
-                <span>Live Dashboard</span>
-              </span>
-              <span class="welcome-pill-badge">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                  <circle cx="9" cy="7" r="4"/>
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                </svg>
-                <span>7,043 Active Customers</span>
-              </span>
-            </div>
             <h1 class="welcome-hero-title">
               <span class="welcome-greeting-text">Good Evening,</span>
               <span class="welcome-user-firstname">Harish!</span>
@@ -162,21 +145,20 @@
           </div>
         </div>
 
-        <!-- Segmented Contract Filter Bar with Clear Label -->
-        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.15rem; padding: 0.45rem 0.85rem; background: #ffffff; border: 1.5px solid rgba(6, 35, 18, 0.08); border-radius: var(--radius-pill); box-shadow: 0 1px 4px rgba(6, 35, 18, 0.03);">
-          <div style="display: flex; align-items: center; gap: 0.55rem;">
+        <!-- Contract Dropdown Filter -->
+        <div class="contract-filter-bar">
+          <label for="contractFilterSelect" class="contract-filter-label">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
             </svg>
-            <span style="font-size: 0.8rem; font-weight: 700; color: var(--color-tertiary);">Filter Metrics By Contract:</span>
-          </div>
-
-          <div class="segmented-filter-bar" style="margin: 0; box-shadow: none; border: none; padding: 0;">
-            <button type="button" class="seg-filter-btn active" onclick="updateSegmentFilter(this, 'All')">All Contracts</button>
-            <button type="button" class="seg-filter-btn" onclick="updateSegmentFilter(this, 'Month-to-month')">Month-to-Month</button>
-            <button type="button" class="seg-filter-btn" onclick="updateSegmentFilter(this, 'One year')">One Year</button>
-            <button type="button" class="seg-filter-btn" onclick="updateSegmentFilter(this, 'Two year')">Two Year</button>
-          </div>
+            <span>Contract:</span>
+          </label>
+          <select id="contractFilterSelect" class="contract-filter-select" onchange="updateContractFilter(this.value)">
+            <option value="All">All Contracts</option>
+            <option value="Month-to-month">Month-to-Month</option>
+            <option value="One year">One Year</option>
+            <option value="Two year">Two Year</option>
+          </select>
         </div>
 
         <!-- 4-Card KPI Metric Grid -->
@@ -623,9 +605,7 @@
       }
     };
 
-    function updateSegmentFilter(btn, category) {
-      document.querySelectorAll('.seg-filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+    function updateContractFilter(category) {
       activeCategory = category;
 
       const d = segmentData[category];
@@ -757,7 +737,7 @@
         slider.value = 3;
         updateTenurePeriod(3);
       }
-      updateSegmentFilter(document.querySelector('.seg-filter-btn.active') || document.querySelector('.seg-filter-btn'), activeCategory);
+      updateContractFilter(activeCategory);
     }
 
     function exportContractRiskCSV() {

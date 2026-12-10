@@ -507,6 +507,49 @@ body {
   box-shadow: 0 2px 8px rgba(20, 83, 45, 0.22);
 }
 
+/* Simplified Contract Dropdown Filter */
+.contract-filter-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.15rem;
+  padding: 0.4rem 0.85rem;
+  background: #ffffff;
+  border: 1.5px solid rgba(6, 35, 18, 0.1);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 1px 4px rgba(6, 35, 18, 0.04);
+}
+
+.contract-filter-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-tertiary);
+  white-space: nowrap;
+}
+
+.contract-filter-select {
+  border: none;
+  background: rgba(20, 83, 45, 0.06);
+  color: var(--color-primary);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.32rem 0.75rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  outline: none;
+  transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.contract-filter-select:hover,
+.contract-filter-select:focus {
+  background: rgba(20, 83, 45, 0.12);
+  box-shadow: 0 0 0 2px rgba(20, 83, 45, 0.15);
+}
+
 /* ================= 4-Asset KPI Grid ================= */
 .staking-asset-grid {
   display: grid;
