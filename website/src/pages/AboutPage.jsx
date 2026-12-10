@@ -1,5 +1,4 @@
 import React from 'react';
-import HeroBanner from '../components/HeroBanner';
 import ChartPanel from '../components/ChartPanel';
 
 const DATA_DICTIONARY = [
@@ -16,19 +15,9 @@ const DATA_DICTIONARY = [
   ['risk_class', 'Categorical', 'Output', 'High Risk', 'Actionable operational tier (<35%, 35-65%, >65%).'],
 ];
 
-export default function AboutPage({ onNavigate }) {
+export default function AboutPage() {
   return (
     <>
-      <HeroBanner
-        title="How It Works & Project Guide"
-        subtitle="A simple overview of how customer data is cleaned, how the prediction model works, and what each field means."
-        right={
-          <button type="button" className="rx-btn rx-btn-primary" onClick={() => onNavigate('dashboard')}>
-            Back to Dashboard
-          </button>
-        }
-      />
-
       <div className="rx-grid-3">
         <div className="rx-card">
           <div style={{ fontSize: '0.72rem', textTransform: 'uppercase', color: 'var(--text-muted)', fontWeight: 700, marginBottom: '0.35rem' }}>Project Title</div>

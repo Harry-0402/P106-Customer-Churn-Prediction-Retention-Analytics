@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import HeroBanner from '../components/HeroBanner';
 import TickerCard from '../components/TickerCard';
 import ChartPanel from '../components/ChartPanel';
 
@@ -14,7 +13,7 @@ const FALLBACK_CUSTOMERS = [
   { customer_id: 'CUST-5420', name: 'Grace Hopper', tenure_months: 36, contract: 'One year', monthly_charges: 82.1, risk_tier: 'Low', churn_probability: 0.31, recommended_action: 'Mid-tier Retention: Complimentary Trade Merchandising trial upon 2nd contract.' },
 ];
 
-export default function CustomersPage({ onNavigate }) {
+export default function CustomersPage() {
   const [customers, setCustomers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -110,16 +109,6 @@ export default function CustomersPage({ onNavigate }) {
 
   return (
     <>
-      <HeroBanner
-        title="Customer List"
-        subtitle="Search and filter individual customers to see their risk level, supply plan, monthly bill, and suggested next step."
-        right={
-          <button type="button" className="rx-btn rx-btn-primary" onClick={() => onNavigate('prediction')}>
-            Check Risk
-          </button>
-        }
-      />
-
       <div className="rx-grid-4">
         <TickerCard label="All Customers" badge="Total" value="7,043" valueColor="var(--brand-primary)" subtext="Customers in system" />
         <TickerCard label="High-Risk Customers" badge=">65% Risk" value="1,284" valueColor="var(--risk-high)" subtext="Need quick follow-up" />

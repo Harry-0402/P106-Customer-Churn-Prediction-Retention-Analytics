@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from 'react';
 import Chart from 'chart.js/auto';
-import HeroBanner from '../components/HeroBanner';
 import ChartPanel from '../components/ChartPanel';
 
 export default function AnalyticsPage({ supplyPlan = 'All' }) {
@@ -176,11 +175,6 @@ export default function AnalyticsPage({ supplyPlan = 'All' }) {
 
   return (
     <>
-      <HeroBanner
-        title="Why Customers Leave & Group Trends"
-        subtitle="See which supply plans, billing habits, and time periods cause customers to stop ordering."
-      />
-
       <div className="rx-grid-2">
         <ChartPanel title="Stayed vs. Left" subtitle="How many customers stayed vs. stopped ordering" badge="7,043 Customers">
           <div style={{ position: 'relative', height: '260px' }}>

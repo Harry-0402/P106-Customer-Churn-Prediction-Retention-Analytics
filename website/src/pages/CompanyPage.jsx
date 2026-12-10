@@ -1,5 +1,4 @@
 import React from 'react';
-import HeroBanner from '../components/HeroBanner';
 import TickerCard from '../components/TickerCard';
 import ChartPanel from '../components/ChartPanel';
 
@@ -84,19 +83,9 @@ const FLAVOURS = [
   { name: 'Mint & Herbs', sub: 'Mediterranean Blend', tag: 'Premium Line', pill: 'rx-pill-emerald', width: 74, color: 'var(--risk-low)', metric: '+42% MoM Growth', desc: 'Refreshing spearmint, oregano & wild thyme infused with cold-pressed olive oil.' },
 ];
 
-export default function CompanyPage({ onNavigate }) {
+export default function CompanyPage() {
   return (
     <>
-      <HeroBanner
-        title="Company Profile & Strategic Journey"
-        subtitle="The evolution of SnackRush from a regional snack manufacturer to an Indian FMCG enterprise, and how RetainX® safeguards sustainable growth."
-        right={
-          <button type="button" className="rx-btn rx-btn-primary" onClick={() => onNavigate('dashboard')}>
-            View Live Dashboard
-          </button>
-        }
-      />
-
       <div className="rx-grid-4">
         <TickerCard label="Founding Year" badge="Heritage" value="2021" valueColor="var(--brand-primary)" subtext="5 Years of market presence" />
         <TickerCard label="Active Account Pool" badge="Network" value="7,043" valueColor="var(--risk-low)" subtext="Retailers & subscribers audited" />

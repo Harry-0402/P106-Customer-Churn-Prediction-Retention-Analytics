@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import HeroBanner from '../components/HeroBanner';
 import TickerCard from '../components/TickerCard';
 import ChartPanel from '../components/ChartPanel';
 
@@ -21,16 +20,6 @@ export default function RetentionPage({ onNavigate }) {
 
   return (
     <>
-      <HeroBanner
-        title="Customer Retention Action Plans"
-        subtitle="Practical actions to keep at-risk customers ordering, paired with expected yearly revenue saved."
-        right={
-          <button type="button" className="rx-btn rx-btn-primary" onClick={() => onNavigate('prediction')}>
-            Test Account Risk
-          </button>
-        }
-      />
-
       <div className="rx-grid-4">
         <TickerCard label="Critical Risk Pool" badge=">65%" value="1,284" valueColor="var(--risk-high)" subtext="Immediate retention targets" />
         <TickerCard label="MRR At Risk" badge="Monthly" value="₹1,39,130" valueColor="var(--risk-med)" subtext="Exposed subscription revenue" />

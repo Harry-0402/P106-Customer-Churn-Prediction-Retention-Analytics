@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
-import HeroBanner from '../components/HeroBanner';
 import KpiCard from '../components/KpiCard';
 import TickerCard from '../components/TickerCard';
 import ChartPanel from '../components/ChartPanel';
-import { SEGMENT_DATA, getGreeting, getTenureRisk, exportContractRiskCSV } from '../data/dashboardData';
+import { SEGMENT_DATA, getTenureRisk, exportContractRiskCSV } from '../data/dashboardData';
 
 export default function DashboardPage({ onNavigate, supplyPlan = 'All' }) {
   const [tenureMonth, setTenureMonth] = useState(3);
@@ -21,11 +20,6 @@ export default function DashboardPage({ onNavigate, supplyPlan = 'All' }) {
 
   return (
     <>
-      <HeroBanner
-        title={getGreeting()}
-        subtitle="Real-time overview of customer churn, revenue at risk, and account retention insights."
-      />
-
       {/* 3-Card KPI Metric Grid */}
       <div className="rx-grid-3">
         <KpiCard

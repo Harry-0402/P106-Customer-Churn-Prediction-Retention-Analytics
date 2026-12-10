@@ -374,42 +374,6 @@ select {
    Shared Surfaces, Headers & Controls
    ========================================================================== */
 
-.rx-page-header {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-xl);
-  padding: 1.5rem 1.75rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem;
-  flex-wrap: wrap;
-  box-shadow: var(--shadow-xs);
-}
-
-.rx-page-title {
-  margin: 0 0 0.35rem;
-  font-size: 1.55rem;
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  color: var(--text-primary);
-}
-
-.rx-page-sub {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  line-height: 1.5;
-  max-width: 680px;
-}
-
-.rx-page-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  flex-wrap: wrap;
-}
-
 .rx-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
@@ -1165,14 +1129,6 @@ select {
 @media (max-width: 639px) {
   .rx-grid-4 {
     grid-template-columns: 1fr;
-  }
-
-  .rx-page-header {
-    padding: 1.15rem;
-  }
-
-  .rx-page-title {
-    font-size: 1.28rem;
   }
 
   .rx-card {

@@ -1,5 +1,4 @@
 import React, { useState, useMemo } from 'react';
-import HeroBanner from '../components/HeroBanner';
 import ChartPanel from '../components/ChartPanel';
 
 const PRESETS = {
@@ -134,26 +133,25 @@ export default function PredictionPage() {
 
   return (
     <>
-      <HeroBanner
-        title="Customer Risk Calculator"
-        subtitle="Test different customer details in real time to see how likely they are to leave and what action can keep them."
-        right={
-          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-            <button type="button" className="rx-btn rx-btn-outline" onClick={() => setFormData(PRESETS.high_risk)}>
-              <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--risk-high)' }} />
-              <span>High Risk (Sarah)</span>
-            </button>
-            <button type="button" className="rx-btn rx-btn-outline" onClick={() => setFormData(PRESETS.medium_risk)}>
-              <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--risk-med)' }} />
-              <span>Medium Risk (Elena)</span>
-            </button>
-            <button type="button" className="rx-btn rx-btn-outline" onClick={() => setFormData(PRESETS.low_risk)}>
-              <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--risk-low)' }} />
-              <span>Low Risk (Robert)</span>
-            </button>
-          </div>
-        }
-      />
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap' }}>
+        <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-secondary)' }}>
+          Quick Presets:
+        </span>
+        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+          <button type="button" className="rx-btn rx-btn-outline" onClick={() => setFormData(PRESETS.high_risk)}>
+            <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--risk-high)' }} />
+            <span>High Risk (Sarah)</span>
+          </button>
+          <button type="button" className="rx-btn rx-btn-outline" onClick={() => setFormData(PRESETS.medium_risk)}>
+            <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--risk-med)' }} />
+            <span>Medium Risk (Elena)</span>
+          </button>
+          <button type="button" className="rx-btn rx-btn-outline" onClick={() => setFormData(PRESETS.low_risk)}>
+            <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--risk-low)' }} />
+            <span>Low Risk (Robert)</span>
+          </button>
+        </div>
+      </div>
 
       <div className="rx-grid-2">
         <ChartPanel title="Customer Details" subtitle="Store profile, supply plan, product line, and support" badge="Input Parameters">
