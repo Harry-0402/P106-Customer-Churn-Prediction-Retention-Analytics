@@ -512,7 +512,6 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  margin-bottom: 1.15rem;
   padding: 0.4rem 0.85rem;
   background: #ffffff;
   border: 1.5px solid rgba(6, 35, 18, 0.1);

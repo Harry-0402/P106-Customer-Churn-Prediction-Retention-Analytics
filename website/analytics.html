@@ -134,29 +134,21 @@
           </div>
 
           <div class="welcome-hero-right">
-            <a href="prediction.html" class="welcome-cta-btn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-              </svg>
-              <span>Simulate Account Risk</span>
-            </a>
+            <div class="contract-filter-bar">
+              <label for="contractFilterSelect" class="contract-filter-label">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+                </svg>
+                <span>Supply Plan:</span>
+              </label>
+              <select id="contractFilterSelect" class="contract-filter-select" onchange="updateContractFilter(this.value)">
+                <option value="All">All Supply Plans</option>
+                <option value="Month-to-month">Month-to-Month (No Lock-In)</option>
+                <option value="One year">1-Year Supply Plan</option>
+                <option value="Two year">2-Year Supply Plan</option>
+              </select>
+            </div>
           </div>
-        </div>
-
-        <!-- Contract Dropdown Filter -->
-        <div class="contract-filter-bar">
-          <label for="contractFilterSelect" class="contract-filter-label">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
-            </svg>
-            <span>Supply Plan:</span>
-          </label>
-          <select id="contractFilterSelect" class="contract-filter-select" onchange="updateContractFilter(this.value)">
-            <option value="All">All Supply Plans</option>
-            <option value="Month-to-month">Month-to-Month (No Lock-In)</option>
-            <option value="One year">1-Year Supply Plan</option>
-            <option value="Two year">2-Year Supply Plan</option>
-          </select>
         </div>
 
         <!-- 4 Dark Chart Panels -->
