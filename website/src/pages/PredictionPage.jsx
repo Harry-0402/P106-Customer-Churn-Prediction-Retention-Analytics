@@ -124,37 +124,45 @@ function calculateRisk(data) {
 }
 
 export default function PredictionPage() {
+  const [selectedPreset, setSelectedPreset] = useState('high_risk');
   const [formData, setFormData] = useState(PRESETS.high_risk);
   const result = useMemo(() => calculateRisk(formData), [formData]);
 
   const updateField = (field, value) => {
+    setSelectedPreset('custom');
     setFormData((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const handlePresetChange = (presetKey) => {
+    if (PRESETS[presetKey]) {
+      setSelectedPreset(presetKey);
+      setFormData(PRESETS[presetKey]);
+    }
   };
 
   return (
     <>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', flexWrap: 'wrap' }}>
-        <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-secondary)' }}>
-          Quick Presets:
-        </span>
-        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-          <button type="button" className="rx-btn rx-btn-outline" onClick={() => setFormData(PRESETS.high_risk)}>
-            <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--risk-high)' }} />
-            <span>High Risk (Sarah)</span>
-          </button>
-          <button type="button" className="rx-btn rx-btn-outline" onClick={() => setFormData(PRESETS.medium_risk)}>
-            <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--risk-med)' }} />
-            <span>Medium Risk (Elena)</span>
-          </button>
-          <button type="button" className="rx-btn rx-btn-outline" onClick={() => setFormData(PRESETS.low_risk)}>
-            <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--risk-low)' }} />
-            <span>Low Risk (Robert)</span>
-          </button>
-        </div>
-      </div>
-
       <div className="rx-grid-2">
-        <ChartPanel title="Customer Details" subtitle="Store profile, supply plan, product line, and support" badge="Input Parameters">
+        <ChartPanel
+          title="Customer Details"
+          subtitle="Store profile, supply plan, product line, and support"
+          right={
+            <div className="rx-select-pill" style={{ padding: '0.32rem 0.75rem' }}>
+              <label htmlFor="simPresetSelect">Preset</label>
+              <select
+                id="simPresetSelect"
+                aria-label="Select sample customer preset"
+                value={selectedPreset}
+                onChange={(e) => handlePresetChange(e.target.value)}
+              >
+                <option value="high_risk">High Risk (Sarah)</option>
+                <option value="medium_risk">Medium Risk (Elena)</option>
+                <option value="low_risk">Low Risk (Robert)</option>
+                {selectedPreset === 'custom' && <option value="custom">Custom</option>}
+              </select>
+            </div>
+          }
+        >
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.84rem', fontWeight: 700, marginBottom: '0.45rem' }}>
