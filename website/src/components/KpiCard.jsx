@@ -1,5 +1,12 @@
 import React from 'react';
 
+const METER_COLORS = {
+  green: 'var(--brand-primary)',
+  emerald: 'var(--risk-low)',
+  amber: 'var(--risk-med)',
+  rose: 'var(--risk-high)',
+};
+
 export default function KpiCard({
   title,
   badge,
@@ -14,44 +21,38 @@ export default function KpiCard({
   onFooterClick,
 }) {
   return (
-    <div className="asset-card">
+    <div className="rx-kpi-card">
       <div>
-        <div className="asset-card-header">
-          <div className="asset-header-left">
-            <div className="asset-card-title">{title}</div>
-          </div>
-          <span className="asset-card-badge">{badge}</span>
+        <div className="rx-kpi-top">
+          <span className="rx-kpi-label">{title}</span>
+          <span className="rx-pill rx-pill-neutral">{badge}</span>
         </div>
 
-        <div className="asset-value-row">
-          <div className="asset-main-number">{value}</div>
-          <span className={`asset-status-pill ${pillVariant}`}>{pill}</span>
+        <div className="rx-kpi-val-row">
+          <div className="rx-kpi-num">{value}</div>
+          <span className={`rx-pill rx-pill-${pillVariant}`}>{pill}</span>
         </div>
-        <div className="asset-card-subdesc">{subdesc}</div>
+        <div className="rx-kpi-sub">{subdesc}</div>
       </div>
 
       <div>
-        <div className="asset-meter-track" title={meterTitle}>
+        <div className="rx-meter" title={meterTitle}>
           {meterSegments.map((seg, idx) => (
             <div
               key={idx}
-              className={`asset-meter-fill ${seg.variant}`}
-              style={{ width: `${seg.width}%` }}
+              className="rx-meter-seg"
+              style={{
+                width: `${seg.width}%`,
+                backgroundColor: METER_COLORS[seg.variant] || 'var(--brand-primary)',
+              }}
             />
           ))}
         </div>
-        <div className="asset-footer-row">
+        <div className="rx-kpi-foot">
           <span>{footerText}</span>
-          <a
-            href="#navigate"
-            className="asset-footer-link"
-            onClick={(e) => {
-              e.preventDefault();
-              if (onFooterClick) onFooterClick();
-            }}
-          >
-            {footerLinkLabel} <span>→</span>
-          </a>
+          <button type="button" className="rx-link-btn" onClick={onFooterClick}>
+            {footerLinkLabel} →
+          </button>
         </div>
       </div>
     </div>

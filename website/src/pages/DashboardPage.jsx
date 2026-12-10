@@ -3,6 +3,7 @@ import HeroBanner from '../components/HeroBanner';
 import ContractFilter from '../components/ContractFilter';
 import KpiCard from '../components/KpiCard';
 import TickerCard from '../components/TickerCard';
+import ChartPanel from '../components/ChartPanel';
 import { SEGMENT_DATA, getGreeting, getTenureRisk, exportContractRiskCSV } from '../data/dashboardData';
 
 export default function DashboardPage({ onNavigate }) {
@@ -16,20 +17,20 @@ export default function DashboardPage({ onNavigate }) {
 
   const handleRefresh = () => {
     setIsRefreshing(true);
-    setTimeout(() => setIsRefreshing(false), 850);
+    setTimeout(() => setIsRefreshing(false), 750);
     setTenureMonth(3);
   };
 
   return (
     <>
       <HeroBanner
-        title={<span className="welcome-greeting-text">{getGreeting()}</span>}
+        title={getGreeting()}
         subtitle="Real-time overview of customer churn, revenue at risk, and account retention insights."
         right={<ContractFilter value={category} onChange={setCategory} />}
       />
 
       {/* 4-Card KPI Metric Grid */}
-      <div className="staking-asset-grid">
+      <div className="rx-grid-4">
         <KpiCard
           title="Overall Churn Rate"
           badge={d.kpi1Badge}
@@ -81,66 +82,43 @@ export default function DashboardPage({ onNavigate }) {
           onFooterClick={() => onNavigate('analytics')}
         />
 
-        {/* Card 4: Featured Glowing Hero Card */}
-        <div className="featured-hero-card">
+        <div className="rx-hero-kpi-card">
           <div>
-            <div className="featured-top-brand">
-              <span className="featured-brand-name">RetainX Platform</span>
-              <span className="featured-tag-pill">Active</span>
+            <div className="rx-hero-kpi-top">
+              <span className="rx-hero-kpi-brand">RetainX Platform</span>
+              <span className="rx-pill rx-pill-emerald">Active</span>
             </div>
-
-            <div className="featured-headline">Retention Opportunity</div>
-
-            <div className="featured-subtext">
+            <h2 className="rx-hero-kpi-title">Retention Opportunity</h2>
+            <p className="rx-hero-kpi-desc">
               Spot at-risk customers early and save up to <strong>₹4,17,392/yr</strong> in recurring sales.
-            </div>
+            </p>
           </div>
 
-          <div className="featured-btn-group">
-            <a
-              href="#prediction"
-              className="btn-gradient-featured"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('prediction');
-              }}
-            >
-              <span>Predict Customer Risk</span>
-            </a>
-            <a
-              href="#retention"
-              className="btn-glass-secondary"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('retention');
-              }}
-            >
-              <span>Retention Plans</span>
-            </a>
+          <div className="rx-hero-kpi-actions">
+            <button type="button" className="rx-btn rx-btn-mint" onClick={() => onNavigate('prediction')}>
+              Predict Customer Risk
+            </button>
+            <button type="button" className="rx-btn rx-btn-ghost-dark" onClick={() => onNavigate('retention')}>
+              Retention Plans
+            </button>
           </div>
         </div>
       </div>
 
-      {/* Middle Section: Deep Dive (Contract Risk Breakdown) */}
-      <div className="deep-dive-card">
-        <div className="deep-dive-header">
-          <div className="deep-dive-title-wrap">
-            <div className="deep-dive-title">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 2v20" />
-                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-              </svg>
-              <span>Supply Plan Breakdown</span>
-            </div>
-            <span className="deep-dive-subtitle">Compare drop-off rates across supply plans, customer age, and payment methods</span>
-          </div>
-          <div className="deep-dive-tools">
+      {/* Supply Plan Breakdown */}
+      <ChartPanel
+        title="Supply Plan Breakdown"
+        subtitle="Compare drop-off rates across supply plans, customer age, and payment methods"
+        right={
+          <div style={{ display: 'flex', gap: '0.5rem' }}>
             <button
-              className={`tool-icon-btn${isRefreshing ? ' rotating' : ''}`}
+              type="button"
+              className={`rx-icon-btn${isRefreshing ? ' spinning' : ''}`}
               onClick={handleRefresh}
               title="Refresh Data"
+              aria-label="Refresh Data"
             >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
                 <path d="M3 3v5h5" />
                 <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
@@ -148,170 +126,118 @@ export default function DashboardPage({ onNavigate }) {
               </svg>
             </button>
             <button
-              className="tool-icon-btn"
+              type="button"
+              className="rx-icon-btn"
               onClick={exportContractRiskCSV}
               title="Download Contract Breakdown CSV"
+              aria-label="Download Contract Breakdown CSV"
             >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                 <polyline points="7 10 12 15 17 10" />
                 <line x1="12" x2="12" y1="15" y2="3" />
               </svg>
             </button>
           </div>
-        </div>
-
-        <div className="deep-dive-split">
+        }
+      >
+        <div className="rx-split-panel">
           {/* Left: Cohort Summary */}
-          <div className="cohort-summary-panel">
+          <div className="rx-cohort-box">
             <div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                   {d.recordsLabel}
                 </span>
-                <span className={`cohort-risk-pill ${d.cohortRiskPillClass}`}>
-                  <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'currentColor' }} />
-                  <span>{d.cohortRiskPillText}</span>
-                </span>
+                <span className={`rx-pill rx-pill-${d.cohortRiskPillClass}`}>{d.cohortRiskPillText}</span>
               </div>
 
-              <div className="cohort-title-row">
-                <div className="cohort-name">{d.cohortTitle}</div>
-                <a
-                  href="#analytics"
-                  className="asset-arrow-btn"
-                  title="See Full Breakdown"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('analytics');
-                  }}
-                >
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                    <path d="M7 17 17 7" />
-                    <path d="M7 7h10v10" />
-                  </svg>
-                </a>
+              <div style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-primary)', marginTop: '0.55rem' }}>
+                {d.cohortTitle}
+              </div>
+              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.2rem' }}>{d.cohortSub}</div>
+
+              <div className="rx-big-stat">
+                {d.cohortRate}
+                <span className="rx-big-stat-unit">Drop-Off Rate</span>
               </div>
 
-              <div className="cohort-count-sub">{d.cohortSub}</div>
-
-              <div className="big-cohort-number">
-                {d.cohortRate} <span className="big-cohort-unit">Drop-Off Rate</span>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem', fontWeight: 700, marginBottom: '0.4rem' }}>
+                <span style={{ color: 'var(--risk-low)' }}>{d.cohortMeterLeft}</span>
+                <span style={{ color: 'var(--risk-high)' }}>{d.cohortMeterRight}</span>
               </div>
-
-              <div className="cohort-meter-wrap">
-                <div className="cohort-meter-header">
-                  <span style={{ color: 'var(--accent-emerald)' }}>{d.cohortMeterLeft}</span>
-                  <span style={{ color: 'var(--accent-rose)' }}>{d.cohortMeterRight}</span>
-                </div>
-                <div className="cohort-meter-bar">
-                  <div className="cohort-meter-fill-retained" style={{ width: `${d.cohortRetainedPct}%` }} />
-                  <div className="cohort-meter-fill-lost" style={{ width: `${d.cohortLostPct}%` }} />
-                </div>
+              <div className="rx-meter" style={{ height: '10px', marginBottom: 0 }}>
+                <div className="rx-meter-seg" style={{ width: `${d.cohortRetainedPct}%`, backgroundColor: 'var(--brand-primary)' }} />
+                <div className="rx-meter-seg" style={{ width: `${d.cohortLostPct}%`, backgroundColor: 'var(--risk-high)' }} />
               </div>
             </div>
 
-            <div className="cohort-action-buttons">
-              <a
-                href="#retention"
-                className="btn-glowing-action"
-                style={{ padding: '0.52rem 1.15rem' }}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('retention');
-                }}
-              >
-                <span>View Retention Offers</span>
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <path d="M5 12h14" />
-                  <path d="m12 5 7 7-7 7" />
-                </svg>
-              </a>
-              <a
-                href="#prediction"
-                className="btn-outline-action"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('prediction');
-                }}
-              >
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-                </svg>
-                <span>Check Customer Risk</span>
-              </a>
+            <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}>
+              <button type="button" className="rx-btn rx-btn-primary" onClick={() => onNavigate('retention')}>
+                View Retention Offers →
+              </button>
+              <button type="button" className="rx-btn rx-btn-outline" onClick={() => onNavigate('prediction')}>
+                Check Customer Risk
+              </button>
             </div>
           </div>
 
           {/* Right: Interactive Lifecycle Tenure Widget */}
-          <div className="period-selector-card">
+          <div className="rx-cohort-box">
             <div>
-              <div className="period-card-top">
-                <div className="period-card-title">Churn Risk by Customer Tenure</div>
-                <span className="period-tag-pill">{tenureInfo.tag}</span>
-              </div>
-
-              <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.45, marginBottom: '0.85rem' }}>
-                Drag the tenure slider to evaluate how customer attrition evolves over the 72-month account lifecycle:
-              </div>
-
-              <div className="tenure-slider-wrap">
-                <input
-                  type="range"
-                  className="custom-tenure-slider"
-                  min="1"
-                  max="60"
-                  value={tenureMonth}
-                  onChange={(e) => setTenureMonth(parseInt(e.target.value, 10))}
-                />
-
-                <div className="tenure-scale-ticks">
-                  <span>Month 1 (48%)</span>
-                  <span>Month 12 (30%)</span>
-                  <span>Month 24 (21%)</span>
-                  <span>Month 60 (6%)</span>
-                </div>
-              </div>
-
-              <div className="tenure-calc-box">
-                <span className="tenure-calc-label">
-                  Estimated Churn Risk at Month <strong style={{ color: 'var(--color-tertiary)' }}>{tenureMonth}</strong>:
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.5rem' }}>
+                <span style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+                  Churn Risk by Customer Tenure
                 </span>
-                <strong className="tenure-calc-val" style={{ color: tenureInfo.color }}>
+                <span className="rx-pill rx-pill-neutral">{tenureInfo.tag}</span>
+              </div>
+
+              <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', lineHeight: 1.5, margin: '0 0 1rem' }}>
+                Drag the tenure slider to evaluate how customer attrition evolves over the 72-month account lifecycle.
+              </p>
+
+              <input
+                type="range"
+                className="rx-range"
+                min="1"
+                max="60"
+                value={tenureMonth}
+                onChange={(e) => setTenureMonth(parseInt(e.target.value, 10))}
+                aria-label="Customer tenure in months"
+              />
+              <div className="rx-ticks">
+                <span>Month 1 (48%)</span>
+                <span>Month 12 (30%)</span>
+                <span>Month 24 (21%)</span>
+                <span>Month 60 (6%)</span>
+              </div>
+
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '1.1rem', padding: '0.75rem 0.9rem', background: 'var(--bg-surface)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-hairline)' }}>
+                <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
+                  Estimated Churn Risk at Month <strong>{tenureMonth}</strong>
+                </span>
+                <strong style={{ fontFamily: 'var(--font-mono)', fontSize: '0.9rem', color: tenureInfo.color }}>
                   {tenureInfo.riskNum.toFixed(1)}% {tenureInfo.status}
                 </strong>
               </div>
             </div>
 
-            <div className="tenure-tip-box">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ flexShrink: 0 }}>
-                <circle cx="12" cy="12" r="10" />
-                <line x1="12" x2="12" y1="8" y2="12" />
-                <line x1="12" x2="12.01" y1="16" y2="16" />
-              </svg>
+            <div className="rx-tip-banner">
               <span>{tenureInfo.tip}</span>
             </div>
           </div>
         </div>
 
-        {/* Bottom Stat Ticker Row */}
-        <div className="stat-ticker-row">
+        {/* Bottom 4 Ticker Cards */}
+        <div className="rx-grid-4" style={{ marginTop: '1.25rem' }}>
           <TickerCard
             label="First-Year Churn"
             badge={d.bot1Badge}
             value={d.bot1Val}
             valueColor={d.bot1Color}
             subtext={d.bot1Sub}
-            iconVariant="rose"
             active={inspectedKpi === 1}
             onClick={() => setInspectedKpi(1)}
-            title="Click to inspect First-Year Churn metrics"
-            icon={
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <circle cx="12" cy="12" r="10" />
-                <polyline points="12 6 12 12 16 14" />
-              </svg>
-            }
           />
           <TickerCard
             label="Payment Method Risk"
@@ -319,16 +245,8 @@ export default function DashboardPage({ onNavigate }) {
             value={d.bot2Val}
             valueColor={d.bot2Color}
             subtext={d.bot2Sub}
-            iconVariant="amber"
             active={inspectedKpi === 2}
             onClick={() => setInspectedKpi(2)}
-            title="Click to inspect Payment Method risk"
-            icon={
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <rect width="20" height="14" x="2" y="5" rx="2" />
-                <line x1="2" x2="22" y1="10" y2="10" />
-              </svg>
-            }
           />
           <TickerCard
             label="Customers Stayed"
@@ -336,16 +254,8 @@ export default function DashboardPage({ onNavigate }) {
             value={d.bot3Val}
             valueColor={d.bot3Color}
             subtext={d.bot3Sub}
-            iconVariant="emerald"
             active={inspectedKpi === 3}
             onClick={() => setInspectedKpi(3)}
-            title="Click to inspect Retained Accounts"
-            icon={
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
-                <path d="m9 12 2 2 4-4" />
-              </svg>
-            }
           />
           <TickerCard
             label="Prediction Accuracy"
@@ -353,18 +263,11 @@ export default function DashboardPage({ onNavigate }) {
             value={d.bot4Val}
             valueColor={d.bot4Color}
             subtext={d.bot4Sub}
-            iconVariant="primary"
             active={inspectedKpi === 4}
             onClick={() => setInspectedKpi(4)}
-            title="Click to inspect Model Discrimination"
-            icon={
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-              </svg>
-            }
           />
         </div>
-      </div>
+      </ChartPanel>
     </>
   );
 }

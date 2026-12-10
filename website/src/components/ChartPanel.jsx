@@ -1,18 +1,23 @@
 import React from 'react';
 
-export default function ChartPanel({ title, subtitle, badge, badgeVariant = 'purple', right, children, style }) {
+export default function ChartPanel({ title, subtitle, badge, badgeVariant = 'neutral', right, children, style }) {
+  const pillClass =
+    badgeVariant === 'purple'
+      ? 'rx-pill-neutral'
+      : `rx-pill-${badgeVariant}`;
+
   return (
-    <div className="chart-panel-card" style={style}>
+    <section className="rx-card" style={style}>
       {(title || subtitle || badge || right) && (
-        <div className="chart-panel-header">
+        <div className="rx-card-header">
           <div>
-            {title && <div className="chart-panel-title">{title}</div>}
-            {subtitle && <div className="chart-panel-sub">{subtitle}</div>}
+            {title && <h2 className="rx-card-title">{title}</h2>}
+            {subtitle && <p className="rx-card-sub">{subtitle}</p>}
           </div>
-          {right || (badge && <span className={`badge-neon badge-neon-${badgeVariant}`}>{badge}</span>)}
+          {right || (badge && <span className={`rx-pill ${pillClass}`}>{badge}</span>)}
         </div>
       )}
       {children}
-    </div>
+    </section>
   );
 }

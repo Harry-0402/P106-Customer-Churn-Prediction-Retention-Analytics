@@ -6,36 +6,26 @@ export default function TickerCard({
   value,
   valueColor,
   subtext,
-  icon,
-  iconVariant,
   active,
   onClick,
   title,
   style,
-  valueStyle,
 }) {
   return (
     <div
-      className={`ticker-box${active ? ' active-inspect' : ''}`}
+      className={`rx-ticker-card${onClick ? ' clickable' : ''}${active ? ' active' : ''}`}
       onClick={onClick}
       title={title}
       style={style}
     >
-      <div className="ticker-label-row">
-        {icon ? (
-          <div className="ticker-label-left">
-            <div className={`ticker-icon-circle ${iconVariant}`}>{icon}</div>
-            <span className="ticker-label">{label}</span>
-          </div>
-        ) : (
-          <span className="ticker-label">{label}</span>
-        )}
-        {badge && <span className="ticker-mini-badge">{badge}</span>}
+      <div className="rx-kpi-top">
+        <span className="rx-kpi-label" style={{ fontSize: '0.78rem' }}>{label}</span>
+        {badge && <span className="rx-pill rx-pill-neutral" style={{ fontSize: '0.68rem' }}>{badge}</span>}
       </div>
-      <div className="ticker-big-val" style={{ color: valueColor, ...valueStyle }}>
+      <div className="rx-ticker-val" style={{ color: valueColor || 'var(--text-primary)' }}>
         {value}
       </div>
-      <div className="ticker-subtext">{subtext}</div>
+      <div className="rx-kpi-sub" style={{ fontSize: '0.74rem' }}>{subtext}</div>
     </div>
   );
 }

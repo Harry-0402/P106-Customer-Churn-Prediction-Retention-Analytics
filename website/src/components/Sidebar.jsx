@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 
-const NAV_ITEMS = [
+export const NAV_ITEMS = [
   {
     id: 'dashboard',
     label: 'Dashboard',
+    shortLabel: 'Home',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <rect width="7" height="9" x="3" y="3" rx="1" />
@@ -16,6 +17,7 @@ const NAV_ITEMS = [
   {
     id: 'company',
     label: 'Company Profile',
+    shortLabel: 'Company',
     badge: 'FMCG',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -30,6 +32,7 @@ const NAV_ITEMS = [
   {
     id: 'analytics',
     label: 'Churn Drivers',
+    shortLabel: 'Drivers',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M3 3v18h18" />
@@ -42,6 +45,7 @@ const NAV_ITEMS = [
   {
     id: 'prediction',
     label: 'Risk Simulator',
+    shortLabel: 'Simulator',
     badge: 'ML',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -52,6 +56,7 @@ const NAV_ITEMS = [
   {
     id: 'retention',
     label: 'Retention Playbook',
+    shortLabel: 'Playbook',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
@@ -62,6 +67,7 @@ const NAV_ITEMS = [
   {
     id: 'customers',
     label: 'Customer Explorer',
+    shortLabel: 'Customers',
     badge: 'Live',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -75,6 +81,7 @@ const NAV_ITEMS = [
   {
     id: 'about',
     label: 'Documentation',
+    shortLabel: 'Docs',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" />
@@ -86,90 +93,77 @@ const NAV_ITEMS = [
   },
 ];
 
-export default function Sidebar({ activePage, onNavigate }) {
-  const [mobileOpen, setMobileOpen] = useState(false);
-
+export default function Sidebar({ activePage, onNavigate, mobileOpen, onClose }) {
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setMobileOpen(false);
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
     };
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, []);
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
 
-  const handleNavClick = (e, pageId) => {
-    e.preventDefault();
-    setMobileOpen(false);
-    onNavigate(pageId);
+  const handleSelect = (id) => {
+    onClose();
+    onNavigate(id);
   };
 
   return (
     <>
-      <header className="mobile-topbar">
-        <a href="#dashboard" className="brand-wrapper" onClick={(e) => handleNavClick(e, 'dashboard')}>
-          <div className="brand-symbol">SR</div>
-          <span className="brand-text-title">SnackRush</span>
-        </a>
-        <button
-          type="button"
-          className="mobile-menu-btn"
-          aria-label="Open navigation menu"
-          aria-expanded={mobileOpen}
-          onClick={() => setMobileOpen((prev) => !prev)}
+      <aside className={`rx-sidebar${mobileOpen ? ' open' : ''}`} aria-label="Main navigation">
+        <a
+          href="#dashboard"
+          className="rx-brand"
+          onClick={(e) => {
+            e.preventDefault();
+            handleSelect('dashboard');
+          }}
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-            <line x1="3" y1="6" x2="21" y2="6" />
-            <line x1="3" y1="12" x2="21" y2="12" />
-            <line x1="3" y1="18" x2="21" y2="18" />
-          </svg>
-        </button>
-      </header>
-
-      <aside className={`sidebar${mobileOpen ? ' mobile-open' : ''}`}>
-        <a href="#dashboard" className="brand-wrapper" onClick={(e) => handleNavClick(e, 'dashboard')}>
-          <div className="brand-symbol">SR</div>
-          <span className="brand-text-title">SnackRush</span>
+          <div className="rx-brand-mark">SR</div>
+          <div className="rx-brand-text">
+            <span className="rx-brand-name">SnackRush</span>
+            <span className="rx-brand-sub">RetainX® Analytics</span>
+          </div>
         </a>
 
-        <ul className="sidebar-nav">
+        <ul className="rx-nav-list">
           {NAV_ITEMS.map((item) => (
             <li key={item.id}>
-              <a
-                href={`#${item.id}`}
-                className={`nav-item-link${activePage === item.id ? ' active' : ''}`}
-                onClick={(e) => handleNavClick(e, item.id)}
+              <button
+                type="button"
+                className={`rx-nav-btn${activePage === item.id ? ' active' : ''}`}
+                onClick={() => handleSelect(item.id)}
               >
-                <span className="nav-icon">{item.icon}</span>
+                {item.icon}
                 <span>{item.label}</span>
-                {item.badge && <span className="badge-tag-mini">{item.badge}</span>}
-              </a>
+                {item.badge && <span className="rx-nav-badge">{item.badge}</span>}
+              </button>
             </li>
           ))}
         </ul>
 
-        <div className="sidebar-bottom-card">
-          <div className="sidebar-bottom-title">Prediction Model</div>
-          <div className="sidebar-bottom-desc">
-            Trained on 7,043 customer records. Delivers <strong>80.2% Churn Detection</strong>.
-          </div>
-          <a
-            href="#prediction"
-            className="btn-glowing-action"
-            style={{ width: '100%', justifyContent: 'center', fontSize: '0.74rem', padding: '0.4rem 0.65rem' }}
-            onClick={(e) => handleNavClick(e, 'prediction')}
+        <div className="rx-sidebar-footer">
+          <div className="rx-sidebar-footer-label">Random Forest Champion</div>
+          <p className="rx-sidebar-footer-desc">
+            Trained on 7,043 customer accounts with <strong>80.2% churn recall</strong>.
+          </p>
+          <button
+            type="button"
+            className="rx-sidebar-cta"
+            onClick={() => handleSelect('prediction')}
           >
-            <span>Predict Churn</span>
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+            <span>Open Risk Simulator</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path d="M7 17 17 7" />
               <path d="M7 7h10v10" />
             </svg>
-          </a>
+          </button>
         </div>
       </aside>
 
       <div
-        className={`mobile-sidebar-backdrop${mobileOpen ? ' active' : ''}`}
-        onClick={() => setMobileOpen(false)}
+        className={`rx-backdrop${mobileOpen ? ' open' : ''}`}
+        onClick={onClose}
+        aria-hidden="true"
       />
     </>
   );

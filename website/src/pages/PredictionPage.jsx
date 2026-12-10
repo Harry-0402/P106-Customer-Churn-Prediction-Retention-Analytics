@@ -65,17 +65,17 @@ function calculateRisk(data) {
   const clampedProb = Math.min(Math.max(prob, 0.02), 0.98);
 
   let riskTier = 'Low';
-  let badgeClass = 'badge-neon badge-neon-emerald';
-  let barColor = '#14532d';
+  let pillClass = 'rx-pill rx-pill-emerald';
+  let barColor = 'var(--risk-low)';
 
   if (clampedProb >= 0.65) {
     riskTier = 'High';
-    badgeClass = 'badge-neon badge-neon-rose';
-    barColor = '#dc2626';
+    pillClass = 'rx-pill rx-pill-rose';
+    barColor = 'var(--risk-high)';
   } else if (clampedProb >= 0.35) {
     riskTier = 'Medium';
-    badgeClass = 'badge-neon badge-neon-amber';
-    barColor = '#d97706';
+    pillClass = 'rx-pill rx-pill-amber';
+    barColor = 'var(--risk-med)';
   }
 
   const drivers = [];
@@ -117,7 +117,7 @@ function calculateRisk(data) {
   return {
     percentage: Math.round(clampedProb * 100),
     riskTier,
-    badgeClass,
+    pillClass,
     barColor,
     drivers,
     recommendation,
@@ -126,7 +126,6 @@ function calculateRisk(data) {
 
 export default function PredictionPage() {
   const [formData, setFormData] = useState(PRESETS.high_risk);
-
   const result = useMemo(() => calculateRisk(formData), [formData]);
 
   const updateField = (field, value) => {
@@ -140,165 +139,147 @@ export default function PredictionPage() {
         subtitle="Test different customer details in real time to see how likely they are to leave and what action can keep them."
         right={
           <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-            <button
-              type="button"
-              className="btn-neutral-secondary"
-              style={{ fontSize: '0.78rem', padding: '0.45rem 0.85rem' }}
-              onClick={() => setFormData(PRESETS.high_risk)}
-            >
-              <span style={{ display: 'inline-block', width: '8px', height: '8px', borderRadius: '50%', background: '#dc2626', marginRight: '4px' }} />
-              <span>High Risk (Sarah - Kirana Store)</span>
+            <button type="button" className="rx-btn rx-btn-outline" onClick={() => setFormData(PRESETS.high_risk)}>
+              <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--risk-high)' }} />
+              <span>High Risk (Sarah)</span>
             </button>
-            <button
-              type="button"
-              className="btn-neutral-secondary"
-              style={{ fontSize: '0.78rem', padding: '0.45rem 0.85rem' }}
-              onClick={() => setFormData(PRESETS.medium_risk)}
-            >
-              <span style={{ display: 'inline-block', width: '8px', height: '8px', borderRadius: '50%', background: '#d97706', marginRight: '4px' }} />
-              <span>Medium Risk (Elena - Supermarket)</span>
+            <button type="button" className="rx-btn rx-btn-outline" onClick={() => setFormData(PRESETS.medium_risk)}>
+              <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--risk-med)' }} />
+              <span>Medium Risk (Elena)</span>
             </button>
-            <button
-              type="button"
-              className="btn-neutral-secondary"
-              style={{ fontSize: '0.78rem', padding: '0.45rem 0.85rem' }}
-              onClick={() => setFormData(PRESETS.low_risk)}
-            >
-              <span style={{ display: 'inline-block', width: '8px', height: '8px', borderRadius: '50%', background: '#15803d', marginRight: '4px' }} />
-              <span>Low Risk (Robert - Distributor)</span>
+            <button type="button" className="rx-btn rx-btn-outline" onClick={() => setFormData(PRESETS.low_risk)}>
+              <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--risk-low)' }} />
+              <span>Low Risk (Robert)</span>
             </button>
           </div>
         }
       />
 
-      <div className="charts-grid-2">
-        <ChartPanel
-          title="Customer Details"
-          subtitle="Store profile, supply plan, product line, and support"
-          badge="Input Parameters"
-          badgeVariant="purple"
-        >
-          <div style={{ marginBottom: '1.25rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>
-              <span>Account Relationship Tenure (Age)</span>
-              <span style={{ color: 'var(--color-primary)', fontWeight: 700 }}>{formData.tenure} mos</span>
-            </div>
-            <input
-              type="range"
-              className="dark-range-slider"
-              min="1"
-              max="72"
-              value={formData.tenure}
-              onChange={(e) => updateField('tenure', parseInt(e.target.value, 10))}
-            />
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '0.3rem' }}>
-              <span>1 Month (New Retailer)</span>
-              <span>36 Months</span>
-              <span>72 Months (Core Partner)</span>
-            </div>
-          </div>
-
-          <div style={{ marginBottom: '1.25rem' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)', marginBottom: '0.4rem' }}>
-              <span>Monthly Wholesale Order Value</span>
-              <span style={{ color: 'var(--color-primary)', fontWeight: 700 }}>
-                ₹{formData.monthly.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-              </span>
-            </div>
-            <input
-              type="range"
-              className="dark-range-slider"
-              min="18"
-              max="120"
-              step="0.5"
-              value={formData.monthly}
-              onChange={(e) => updateField('monthly', parseFloat(e.target.value))}
-            />
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '0.3rem' }}>
-              <span>₹18.00 (Basic Re-orders)</span>
-              <span>₹65.00</span>
-              <span>₹120.00 (High-Volume Tier)</span>
-            </div>
-          </div>
-
-          <div style={{ marginBottom: '1.15rem' }}>
-            <label htmlFor="simContract" style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>
-              Contract Supply Agreement
-            </label>
-            <select
-              id="simContract"
-              className="form-input-dark"
-              value={formData.contract}
-              onChange={(e) => updateField('contract', e.target.value)}
-            >
-              <option value="Month-to-month">Month-to-month (Rolling Orders - High Flexibility)</option>
-              <option value="One year">One year (Annual Supply Contract)</option>
-              <option value="Two year">Two year (Multi-Year Distribution Partner)</option>
-            </select>
-          </div>
-
-          <div style={{ marginBottom: '1.15rem' }}>
-            <label htmlFor="simInternet" style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>
-              Primary Product Category
-            </label>
-            <select
-              id="simInternet"
-              className="form-input-dark"
-              value={formData.internet}
-              onChange={(e) => updateField('internet', e.target.value)}
-            >
-              <option value="Healthy Seeds Mix">Healthy Seeds Mix (Premium Line)</option>
-              <option value="Chips & Namkeen">Chips &amp; Namkeen (Traditional Line)</option>
-              <option value="Popcorn & Snacks">Popcorn &amp; Basic Snacks (Standard Tier)</option>
-            </select>
-          </div>
-
-          <div className="responsive-grid-2" style={{ marginBottom: '1.15rem' }}>
+      <div className="rx-grid-2">
+        <ChartPanel title="Customer Details" subtitle="Store profile, supply plan, product line, and support" badge="Input Parameters">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
             <div>
-              <label htmlFor="simTechSupport" style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>
-                Trade Merchandiser Support
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.84rem', fontWeight: 700, marginBottom: '0.45rem' }}>
+                <span>Account Relationship Tenure (Age)</span>
+                <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--brand-primary)' }}>{formData.tenure} mos</span>
+              </div>
+              <input
+                type="range"
+                className="rx-range"
+                min="1"
+                max="72"
+                value={formData.tenure}
+                onChange={(e) => updateField('tenure', parseInt(e.target.value, 10))}
+              />
+              <div className="rx-ticks">
+                <span>1 mo (New)</span>
+                <span>36 mos</span>
+                <span>72 mos (Core)</span>
+              </div>
+            </div>
+
+            <div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.84rem', fontWeight: 700, marginBottom: '0.45rem' }}>
+                <span>Monthly Wholesale Order Value</span>
+                <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--brand-primary)' }}>
+                  ₹{formData.monthly.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                </span>
+              </div>
+              <input
+                type="range"
+                className="rx-range"
+                min="18"
+                max="120"
+                step="0.5"
+                value={formData.monthly}
+                onChange={(e) => updateField('monthly', parseFloat(e.target.value))}
+              />
+              <div className="rx-ticks">
+                <span>₹18.00</span>
+                <span>₹65.00</span>
+                <span>₹120.00</span>
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="simContract" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>
+                Contract Supply Agreement
               </label>
               <select
-                id="simTechSupport"
-                className="form-input-dark"
-                value={formData.tech_support}
-                onChange={(e) => updateField('tech_support', e.target.value)}
+                id="simContract"
+                className="rx-input"
+                value={formData.contract}
+                onChange={(e) => updateField('contract', e.target.value)}
               >
-                <option value="No">No Dedicated Merchandiser</option>
-                <option value="Yes">Active KAM &amp; Merchandiser</option>
+                <option value="Month-to-month">Month-to-month (Rolling Orders - High Flexibility)</option>
+                <option value="One year">One year (Annual Supply Contract)</option>
+                <option value="Two year">Two year (Multi-Year Distribution Partner)</option>
               </select>
             </div>
+
             <div>
-              <label htmlFor="simOnlineSecurity" style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>
-                Stock Return &amp; Expiry Cover
+              <label htmlFor="simInternet" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>
+                Primary Product Category
               </label>
               <select
-                id="simOnlineSecurity"
-                className="form-input-dark"
-                value={formData.online_security}
-                onChange={(e) => updateField('online_security', e.target.value)}
+                id="simInternet"
+                className="rx-input"
+                value={formData.internet}
+                onChange={(e) => updateField('internet', e.target.value)}
               >
-                <option value="No">No Return Cover (100% Retailer Risk)</option>
-                <option value="Yes">100% Expiry &amp; Return Cover</option>
+                <option value="Healthy Seeds Mix">Healthy Seeds Mix (Premium Line)</option>
+                <option value="Chips & Namkeen">Chips &amp; Namkeen (Traditional Line)</option>
+                <option value="Popcorn & Snacks">Popcorn &amp; Basic Snacks (Standard Tier)</option>
               </select>
             </div>
-          </div>
 
-          <div>
-            <label htmlFor="simPayment" style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>
-              Settlement &amp; Payment Mechanism
-            </label>
-            <select
-              id="simPayment"
-              className="form-input-dark"
-              value={formData.payment}
-              onChange={(e) => updateField('payment', e.target.value)}
-            >
-              <option value="Electronic check">Electronic check (Manual Invoice Clearing)</option>
-              <option value="Mailed check">Mailed check (Delayed Post)</option>
-              <option value="Bank transfer (auto)">Bank transfer (NEFT / RTGS Autopay)</option>
-              <option value="Credit card (auto)">Corporate Card (Automated Billing)</option>
-            </select>
+            <div className="rx-grid-2">
+              <div>
+                <label htmlFor="simTechSupport" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>
+                  Trade Merchandiser Support
+                </label>
+                <select
+                  id="simTechSupport"
+                  className="rx-input"
+                  value={formData.tech_support}
+                  onChange={(e) => updateField('tech_support', e.target.value)}
+                >
+                  <option value="No">No Dedicated Merchandiser</option>
+                  <option value="Yes">Active KAM &amp; Merchandiser</option>
+                </select>
+              </div>
+              <div>
+                <label htmlFor="simOnlineSecurity" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>
+                  Stock Return &amp; Expiry Cover
+                </label>
+                <select
+                  id="simOnlineSecurity"
+                  className="rx-input"
+                  value={formData.online_security}
+                  onChange={(e) => updateField('online_security', e.target.value)}
+                >
+                  <option value="No">No Return Cover</option>
+                  <option value="Yes">100% Expiry &amp; Return Cover</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="simPayment" style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '0.35rem' }}>
+                Settlement &amp; Payment Mechanism
+              </label>
+              <select
+                id="simPayment"
+                className="rx-input"
+                value={formData.payment}
+                onChange={(e) => updateField('payment', e.target.value)}
+              >
+                <option value="Electronic check">Electronic check (Manual Invoice Clearing)</option>
+                <option value="Mailed check">Mailed check (Delayed Post)</option>
+                <option value="Bank transfer (auto)">Bank transfer (NEFT / RTGS Autopay)</option>
+                <option value="Credit card (auto)">Corporate Card (Automated Billing)</option>
+              </select>
+            </div>
           </div>
         </ChartPanel>
 
@@ -306,40 +287,40 @@ export default function PredictionPage() {
           style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}
           title="Risk Prediction"
           subtitle="Estimated chance of leaving"
-          right={<span className={`badge ${result.badgeClass}`}>{result.riskTier} Risk</span>}
+          right={<span className={result.pillClass}>{result.riskTier} Risk</span>}
         >
           <div>
-            <div style={{ textAlign: 'center', padding: '1.5rem 0 1rem' }}>
-              <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-muted)', fontWeight: 700 }}>
+            <div style={{ textAlign: 'center', padding: '1.25rem 0 0.75rem' }}>
+              <div style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-muted)', fontWeight: 700 }}>
                 Chance of Leaving
               </div>
-              <div style={{ fontSize: '4rem', fontWeight: 800, color: 'var(--color-tertiary)', lineHeight: 1.1, margin: '0.4rem 0' }}>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '4.25rem', fontWeight: 800, color: 'var(--text-primary)', lineHeight: 1.08, margin: '0.35rem 0' }}>
                 {result.percentage}%
               </div>
-              <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
+              <div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)' }}>
                 Likelihood of stopping orders in the next 30 days
               </div>
             </div>
 
-            <div style={{ margin: '1.5rem 0' }}>
-              <div style={{ width: '100%', height: '12px', background: '#e2ece5', borderRadius: 'var(--radius-pill)', overflow: 'hidden' }}>
-                <div style={{ width: `${result.percentage}%`, height: '100%', backgroundColor: result.barColor, transition: 'all 0.4s ease' }} />
+            <div style={{ margin: '1.25rem 0' }}>
+              <div className="rx-meter" style={{ height: '12px' }}>
+                <div className="rx-meter-seg" style={{ width: `${result.percentage}%`, backgroundColor: result.barColor }} />
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '0.35rem' }}>
+              <div className="rx-ticks">
                 <span>0% Safe</span>
-                <span>35% Medium Risk</span>
-                <span>65% High Risk</span>
+                <span>35% Medium</span>
+                <span>65% High</span>
                 <span>100%</span>
               </div>
             </div>
 
-            <div style={{ marginBottom: '1.5rem' }}>
-              <div style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '0.5rem' }}>
-                Primary Risk Drivers:
+            <div style={{ marginBottom: '1.25rem' }}>
+              <div style={{ fontSize: '0.86rem', fontWeight: 800, color: 'var(--text-primary)', marginBottom: '0.5rem' }}>
+                Primary Risk Drivers
               </div>
-              <ul style={{ paddingLeft: '1.25rem', fontSize: '0.82rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+              <ul style={{ paddingLeft: '1.2rem', margin: 0, fontSize: '0.83rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
                 {result.drivers.map((driver, idx) => (
-                  <li key={idx} style={{ marginBottom: '0.4rem' }}>
+                  <li key={idx} style={{ marginBottom: '0.35rem' }}>
                     {driver}
                   </li>
                 ))}
@@ -347,15 +328,11 @@ export default function PredictionPage() {
             </div>
           </div>
 
-          <div style={{ background: 'var(--gradient-glow-card)', border: '1px solid var(--color-primary)', borderRadius: 'var(--radius-md)', padding: '1.25rem', color: '#ffffff' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontSize: '0.85rem', fontWeight: 700, color: 'var(--color-secondary)', marginBottom: '0.35rem' }}>
-              <svg className="btn-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10" />
-                <path d="m9 12 2 2 4-4" />
-              </svg>
-              <span>Recommended Action to Keep Customer:</span>
+          <div style={{ background: 'linear-gradient(150deg, #062312 0%, #14532d 100%)', borderRadius: 'var(--radius-md)', padding: '1.2rem', color: '#ffffff' }}>
+            <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--brand-mint)', marginBottom: '0.35rem' }}>
+              Recommended Action to Keep Customer
             </div>
-            <p style={{ fontSize: '0.82rem', color: '#e2ece5', lineHeight: 1.5, margin: 0 }}>
+            <p style={{ fontSize: '0.83rem', color: 'rgba(255,255,255,0.9)', lineHeight: 1.55, margin: 0 }}>
               {result.recommendation}
             </p>
           </div>

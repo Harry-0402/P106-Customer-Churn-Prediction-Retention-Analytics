@@ -2,12 +2,12 @@ import React from 'react';
 
 export default function HeroBanner({ title, subtitle, right }) {
   return (
-    <div className="welcome-hero-card">
-      <div className="welcome-hero-left">
-        <h1 className="welcome-hero-title">{title}</h1>
-        {subtitle && <p className="welcome-hero-subtitle">{subtitle}</p>}
+    <section className="rx-page-header">
+      <div>
+        <h1 className="rx-page-title">{title}</h1>
+        {subtitle && <p className="rx-page-sub">{subtitle}</p>}
       </div>
-      {right && <div className="welcome-hero-right">{right}</div>}
-    </div>
+      {right && <div className="rx-page-actions">{right}</div>}
+    </section>
   );
 }
