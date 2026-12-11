@@ -1152,9 +1152,29 @@ select {
   background: var(--bg-subtle);
 }
 
-/* Mobile Bottom Nav (Hidden on Desktop) */
-.rx-mobile-bottom-nav {
+/* Mobile Header (Hidden on Desktop) */
+.rx-mobile-header {
   display: none;
+}
+
+.rx-mobile-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.rx-mobile-menu-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
 .rx-backdrop {
@@ -1180,8 +1200,12 @@ select {
 
 @media (max-width: 1023px) {
   .rx-sidebar {
-    transform: translateX(-100%);
-    width: 276px;
+    left: auto;
+    right: 0;
+    border-right: none;
+    border-left: 1px solid var(--border-hairline);
+    transform: translateX(100%);
+    width: 280px;
     box-shadow: var(--shadow-md);
   }
 
@@ -1200,7 +1224,19 @@ select {
 
   .rx-main-wrap {
     margin-left: 0;
-    padding-bottom: calc(var(--mobile-nav-h) + 0.5rem);
+  }
+
+  .rx-mobile-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.7rem 1rem;
+    background: rgba(250, 246, 240, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-hairline);
   }
 
   .rx-content {
@@ -1212,46 +1248,6 @@ select {
   .rx-grid-2,
   .rx-lens-grid {
     grid-template-columns: 1fr;
-  }
-
-  /* Bottom App Navigation Bar for Thumb-Friendly Mobile Switching */
-  .rx-mobile-bottom-nav {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: var(--mobile-nav-h);
-    background: rgba(250, 246, 240, 0.96);
-    backdrop-filter: blur(12px);
-    border-top: 1px solid var(--border-hairline);
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    z-index: 32;
-    padding: 0.25rem 0.25rem env(safe-area-inset-bottom, 0);
-  }
-
-  .rx-mobile-tab {
-    border: none;
-    background: transparent;
-    color: var(--text-muted);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.2rem;
-    font-size: 0.66rem;
-    font-weight: 700;
-    cursor: pointer;
-    padding: 0.25rem;
-  }
-
-  .rx-mobile-tab svg {
-    width: 19px;
-    height: 19px;
-  }
-
-  .rx-mobile-tab.active {
-    color: var(--brand-forest);
   }
 }
 

@@ -1,12 +1,8 @@
 import React, { useState } from 'react';
-import Sidebar, { NAV_ITEMS } from './Sidebar';
-
-const MOBILE_PRIMARY_IDS = ['dashboard', 'analytics', 'prediction', 'customers'];
+import Sidebar from './Sidebar';
 
 export default function Layout({ activePage, onNavigate, supplyPlan, onSupplyPlanChange, children }) {
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  const mobilePrimaryItems = MOBILE_PRIMARY_IDS.map((id) => NAV_ITEMS.find((n) => n.id === id)).filter(Boolean);
 
   return (
     <div className="rx-shell">
@@ -20,38 +16,47 @@ export default function Layout({ activePage, onNavigate, supplyPlan, onSupplyPla
       />
 
       <div className="rx-main-wrap">
-        <main className="rx-content">{children}</main>
-      </div>
-
-      {/* Mobile Bottom Navigation */}
-      <nav className="rx-mobile-bottom-nav" aria-label="Mobile quick navigation">
-        {mobilePrimaryItems.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            className={`rx-mobile-tab${activePage === item.id ? ' active' : ''}`}
-            onClick={() => {
+        <header className="rx-mobile-header">
+          <a
+            href="#dashboard"
+            className="rx-mobile-brand"
+            onClick={(e) => {
+              e.preventDefault();
               setMobileOpen(false);
-              onNavigate(item.id);
+              onNavigate('dashboard');
             }}
           >
-            {item.icon}
-            <span>{item.shortLabel}</span>
+            <div className="rx-brand-mark">SR</div>
+            <div className="rx-brand-text">
+              <span className="rx-brand-name">SnackRush</span>
+              <span className="rx-brand-sub">RetainX® Analytics</span>
+            </div>
+          </a>
+
+          <button
+            type="button"
+            className="rx-mobile-menu-btn"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((prev) => !prev)}
+          >
+            {mobileOpen ? (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            ) : (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            )}
           </button>
-        ))}
-        <button
-          type="button"
-          className={`rx-mobile-tab${!MOBILE_PRIMARY_IDS.includes(activePage) || mobileOpen ? ' active' : ''}`}
-          onClick={() => setMobileOpen((prev) => !prev)}
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <circle cx="12" cy="12" r="1" />
-            <circle cx="19" cy="12" r="1" />
-            <circle cx="5" cy="12" r="1" />
-          </svg>
-          <span>More</span>
-        </button>
-      </nav>
+        </header>
+
+        <main className="rx-content">{children}</main>
+      </div>
     </div>
   );
 }
