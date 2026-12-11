@@ -29,7 +29,7 @@ export default function BusinessContextCard({ onNavigate }) {
             className="rx-context-btn-light"
             onClick={() => onNavigate('company')}
           >
-            Explore Company Profile
+            Company Profile
           </button>
         </div>
       </div>
