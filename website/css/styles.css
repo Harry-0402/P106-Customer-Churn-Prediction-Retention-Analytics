@@ -1378,6 +1378,28 @@ select {
   cursor: pointer;
 }
 
+/* Skeleton Shimmer Loader */
+.rx-skeleton-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.rx-skeleton {
+  background: linear-gradient(90deg, var(--bg-subtle) 25%, var(--bg-canvas) 50%, var(--bg-subtle) 75%);
+  background-size: 200% 100%;
+  animation: rx-shimmer 1.35s ease-in-out infinite;
+}
+
+@keyframes rx-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
 .rx-backdrop {
   display: none;
 }

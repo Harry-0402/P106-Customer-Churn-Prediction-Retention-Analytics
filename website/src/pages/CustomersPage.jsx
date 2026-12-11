@@ -1,6 +1,9 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import TickerCard from '../components/TickerCard';
 import ChartPanel from '../components/ChartPanel';
+import { TableSkeleton } from '../components/Skeleton';
+
+let cachedCustomers = null;
 
 const FALLBACK_CUSTOMERS = [
   { customer_id: 'CUST-7821', name: 'Sarah Jenkins', tenure_months: 3, contract: 'Month-to-month', monthly_charges: 89.5, risk_tier: 'High', churn_probability: 0.88, recommended_action: 'Urgent: Offer 20% discount on 1-year contract migration + free 6mo Trade Merchandising & Seeds Mix tasting kit.' },
@@ -14,8 +17,8 @@ const FALLBACK_CUSTOMERS = [
 ];
 
 export default function CustomersPage({ filters = {}, onFilterChange }) {
-  const [customers, setCustomers] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [customers, setCustomers] = useState(() => cachedCustomers || []);
+  const [loading, setLoading] = useState(!cachedCustomers);
   const [search, setSearch] = useState('');
   const [localRiskTier, setLocalRiskTier] = useState('All');
   const [localContract, setLocalContract] = useState('All');
@@ -29,16 +32,26 @@ export default function CustomersPage({ filters = {}, onFilterChange }) {
   const tenureRange = filters.tenureRange || 'All';
 
   useEffect(() => {
+    if (cachedCustomers) return;
+    let active = true;
     fetch('data/customer-risk-demo.json')
       .then((res) => res.json())
       .then((data) => {
-        setCustomers(data);
-        setLoading(false);
+        cachedCustomers = data;
+        if (active) {
+          setCustomers(data);
+          setLoading(false);
+        }
       })
       .catch(() => {
-        setCustomers(FALLBACK_CUSTOMERS);
-        setLoading(false);
+        if (active) {
+          setCustomers(FALLBACK_CUSTOMERS);
+          setLoading(false);
+        }
       });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const filtered = useMemo(() => {
@@ -203,10 +216,12 @@ export default function CustomersPage({ filters = {}, onFilterChange }) {
               </tr>
             </thead>
             <tbody>
-              {pageData.length === 0 ? (
+              {loading ? (
+                <TableSkeleton rows={8} />
+              ) : pageData.length === 0 ? (
                 <tr>
                   <td colSpan="7" style={{ textAlign: 'center', padding: '2.5rem', color: 'var(--text-muted)' }}>
-                    {loading ? 'Loading customer records...' : 'No customer records matching selected filters.'}
+                    No customer records matching selected filters.
                   </td>
                 </tr>
               ) : (

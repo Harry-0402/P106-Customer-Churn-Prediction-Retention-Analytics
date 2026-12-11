@@ -1,12 +1,14 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import Layout from './components/Layout';
 import DashboardPage from './pages/DashboardPage';
-import CompanyPage from './pages/CompanyPage';
-import AnalyticsPage from './pages/AnalyticsPage';
-import PredictionPage from './pages/PredictionPage';
-import RetentionPage from './pages/RetentionPage';
-import CustomersPage from './pages/CustomersPage';
-import AboutPage from './pages/AboutPage';
+import { PageSkeleton } from './components/Skeleton';
+
+const CompanyPage = lazy(() => import('./pages/CompanyPage'));
+const AnalyticsPage = lazy(() => import('./pages/AnalyticsPage'));
+const PredictionPage = lazy(() => import('./pages/PredictionPage'));
+const RetentionPage = lazy(() => import('./pages/RetentionPage'));
+const CustomersPage = lazy(() => import('./pages/CustomersPage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
 
 const PAGES = {
   dashboard: { title: 'SnackRush | Customer Churn Analytics', Component: DashboardPage },
@@ -71,12 +73,14 @@ export default function App() {
       onFilterChange={handleFilterChange}
       onClearFilters={handleClearFilters}
     >
-      <Component
-        onNavigate={navigate}
-        supplyPlan={filters.supplyPlan}
-        filters={filters}
-        onFilterChange={handleFilterChange}
-      />
+      <Suspense fallback={<PageSkeleton />}>
+        <Component
+          onNavigate={navigate}
+          supplyPlan={filters.supplyPlan}
+          filters={filters}
+          onFilterChange={handleFilterChange}
+        />
+      </Suspense>
     </Layout>
   );
 }
