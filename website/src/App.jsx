@@ -18,6 +18,12 @@ const PAGES = {
   about: { title: 'Documentation | SnackRush', Component: AboutPage },
 };
 
+const DEFAULT_FILTERS = {
+  supplyPlan: 'All',
+  riskTier: 'All',
+  tenureRange: 'All',
+};
+
 function getPageFromHash() {
   const hash = window.location.hash.replace(/^#/, '').toLowerCase();
   return PAGES[hash] ? hash : 'dashboard';
@@ -25,7 +31,7 @@ function getPageFromHash() {
 
 export default function App() {
   const [activePage, setActivePage] = useState(getPageFromHash);
-  const [supplyPlan, setSupplyPlan] = useState('All');
+  const [filters, setFilters] = useState(DEFAULT_FILTERS);
 
   useEffect(() => {
     const onHashChange = () => setActivePage(getPageFromHash());
@@ -47,16 +53,30 @@ export default function App() {
     setActivePage(target);
   };
 
+  const handleFilterChange = (key, value) => {
+    setFilters((prev) => ({ ...prev, [key]: value }));
+  };
+
+  const handleClearFilters = () => {
+    setFilters(DEFAULT_FILTERS);
+  };
+
   const { Component } = PAGES[activePage] || PAGES.dashboard;
 
   return (
     <Layout
       activePage={activePage}
       onNavigate={navigate}
-      supplyPlan={supplyPlan}
-      onSupplyPlanChange={setSupplyPlan}
+      filters={filters}
+      onFilterChange={handleFilterChange}
+      onClearFilters={handleClearFilters}
     >
-      <Component onNavigate={navigate} supplyPlan={supplyPlan} />
+      <Component
+        onNavigate={navigate}
+        supplyPlan={filters.supplyPlan}
+        filters={filters}
+        onFilterChange={handleFilterChange}
+      />
     </Layout>
   );
 }

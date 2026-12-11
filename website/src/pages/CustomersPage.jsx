@@ -13,16 +13,20 @@ const FALLBACK_CUSTOMERS = [
   { customer_id: 'CUST-5420', name: 'Grace Hopper', tenure_months: 36, contract: 'One year', monthly_charges: 82.1, risk_tier: 'Low', churn_probability: 0.31, recommended_action: 'Mid-tier Retention: Complimentary Trade Merchandising trial upon 2nd contract.' },
 ];
 
-export default function CustomersPage() {
+export default function CustomersPage({ filters = {}, onFilterChange }) {
   const [customers, setCustomers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
-  const [riskTier, setRiskTier] = useState('All');
-  const [contract, setContract] = useState('All');
+  const [localRiskTier, setLocalRiskTier] = useState('All');
+  const [localContract, setLocalContract] = useState('All');
   const [sortColumn, setSortColumn] = useState('customer_id');
   const [sortDirection, setSortDirection] = useState('asc');
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(15);
+
+  const riskTier = filters.riskTier && filters.riskTier !== 'All' ? filters.riskTier : localRiskTier;
+  const contract = filters.supplyPlan && filters.supplyPlan !== 'All' ? filters.supplyPlan : localContract;
+  const tenureRange = filters.tenureRange || 'All';
 
   useEffect(() => {
     fetch('data/customer-risk-demo.json')
@@ -46,7 +50,12 @@ export default function CustomersPage() {
         (c.name && c.name.toLowerCase().includes(q));
       const matchRisk = riskTier === 'All' || c.risk_tier === riskTier;
       const matchContract = contract === 'All' || c.contract === contract;
-      return matchSearch && matchRisk && matchContract;
+      let matchTenure = true;
+      if (tenureRange === '0-12') matchTenure = c.tenure_months <= 12;
+      else if (tenureRange === '13-24') matchTenure = c.tenure_months >= 13 && c.tenure_months <= 24;
+      else if (tenureRange === '25-48') matchTenure = c.tenure_months >= 25 && c.tenure_months <= 48;
+      else if (tenureRange === '49-72') matchTenure = c.tenure_months >= 49;
+      return matchSearch && matchRisk && matchContract && matchTenure;
     });
 
     const dir = sortDirection === 'asc' ? 1 : -1;
@@ -57,7 +66,7 @@ export default function CustomersPage() {
       return ((valA || 0) - (valB || 0)) * dir;
     });
     return list;
-  }, [customers, search, riskTier, contract, sortColumn, sortDirection]);
+  }, [customers, search, riskTier, contract, tenureRange, sortColumn, sortDirection]);
 
   const totalRecords = filtered.length;
   const totalPages = Math.ceil(totalRecords / pageSize) || 1;
@@ -137,7 +146,8 @@ export default function CustomersPage() {
               id="filterRiskTier"
               value={riskTier}
               onChange={(e) => {
-                setRiskTier(e.target.value);
+                setLocalRiskTier(e.target.value);
+                if (onFilterChange) onFilterChange('riskTier', e.target.value);
                 setCurrentPage(1);
               }}
             >
@@ -154,7 +164,8 @@ export default function CustomersPage() {
               id="filterContract"
               value={contract}
               onChange={(e) => {
-                setContract(e.target.value);
+                setLocalContract(e.target.value);
+                if (onFilterChange) onFilterChange('supplyPlan', e.target.value);
                 setCurrentPage(1);
               }}
             >
