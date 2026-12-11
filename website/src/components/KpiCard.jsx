@@ -7,6 +7,12 @@ const METER_COLORS = {
   rose: 'var(--risk-high)',
 };
 
+const TEXT_COLORS = {
+  rose: 'var(--risk-high)',
+  amber: 'var(--risk-med)',
+  emerald: 'var(--risk-low)',
+};
+
 export default function KpiCard({
   title,
   badge,
@@ -17,8 +23,6 @@ export default function KpiCard({
   meterTitle,
   meterSegments = [],
   footerText,
-  footerLinkLabel,
-  onFooterClick,
 }) {
   return (
     <div className="rx-kpi-card">
@@ -30,7 +34,6 @@ export default function KpiCard({
 
         <div className="rx-kpi-val-row">
           <div className="rx-kpi-num">{value}</div>
-          <span className={`rx-pill rx-pill-${pillVariant}`}>{pill}</span>
         </div>
         <div className="rx-kpi-sub">{subdesc}</div>
       </div>
@@ -50,9 +53,9 @@ export default function KpiCard({
         </div>
         <div className="rx-kpi-foot">
           <span>{footerText}</span>
-          <button type="button" className="rx-link-btn" onClick={onFooterClick}>
-            {footerLinkLabel} →
-          </button>
+          <span style={{ color: TEXT_COLORS[pillVariant] || 'var(--text-secondary)', fontWeight: 700 }}>
+            {pill}
+          </span>
         </div>
       </div>
     </div>

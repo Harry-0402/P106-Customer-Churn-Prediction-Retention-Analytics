@@ -38,8 +38,6 @@ export default function DashboardPage({ onNavigate, supplyPlan = 'All' }) {
             { variant: 'rose', width: d.kpi1ChurnPct },
           ]}
           footerText={d.kpi1Footer}
-          footerLinkLabel="Drilldown"
-          onFooterClick={() => onNavigate('analytics')}
         />
 
         <KpiCard
@@ -55,8 +53,6 @@ export default function DashboardPage({ onNavigate, supplyPlan = 'All' }) {
             { variant: 'amber', width: 75 },
           ]}
           footerText="₹34,782/mo Target Save"
-          footerLinkLabel="View Plans"
-          onFooterClick={() => onNavigate('retention')}
         />
 
         <KpiCard
@@ -72,8 +68,6 @@ export default function DashboardPage({ onNavigate, supplyPlan = 'All' }) {
             { variant: 'green', width: 52.6 },
           ]}
           footerText={d.kpi3Footer}
-          footerLinkLabel="Cohort"
-          onFooterClick={() => onNavigate('analytics')}
         />
       </div>
 
