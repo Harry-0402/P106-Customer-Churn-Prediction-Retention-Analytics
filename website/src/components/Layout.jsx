@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Sidebar from './Sidebar';
 import FilterModal from './FilterModal';
 
@@ -12,6 +12,17 @@ export default function Layout({
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
+
+  useEffect(() => {
+    if (mobileOpen || filterOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileOpen, filterOpen]);
 
   const hasActiveFilters =
     filters.supplyPlan !== 'All' ||

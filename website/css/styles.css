@@ -77,7 +77,7 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 a {
@@ -98,6 +98,7 @@ select {
 .rx-shell {
   display: flex;
   min-height: 100vh;
+  min-height: 100dvh;
   width: 100%;
 }
 
@@ -106,7 +107,8 @@ select {
   position: fixed;
   top: 0;
   left: 0;
-  bottom: 0;
+  height: 100vh;
+  height: 100dvh;
   width: var(--sidebar-w);
   background: var(--bg-surface);
   border-right: 1px solid var(--border-hairline);
@@ -116,6 +118,8 @@ select {
   z-index: 40;
   overflow-y: auto;
   overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -739,6 +743,17 @@ select {
    Grids
    ========================================================================== */
 
+.rx-card,
+.rx-cohort-box,
+.rx-kpi-card,
+.rx-ticker-card,
+.rx-milestone,
+.rx-lens-box,
+.rx-context-banner,
+.rx-context-box {
+  min-width: 0;
+}
+
 .rx-grid-4 {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1029,8 +1044,10 @@ select {
 
 .rx-table-wrap {
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
 }
@@ -1243,6 +1260,7 @@ select {
   align-items: center;
   justify-content: center;
   padding: 1rem;
+  overscroll-behavior: contain;
 }
 
 .rx-modal-card {
@@ -1250,6 +1268,8 @@ select {
   max-width: 460px;
   max-height: 90dvh;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   background: rgba(250, 246, 240, 0.96);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-xl);
@@ -1349,7 +1369,18 @@ select {
    ========================================================================== */
 
 @media (max-width: 1180px) {
-  .rx-grid-4 {
+  .rx-card,
+.rx-cohort-box,
+.rx-kpi-card,
+.rx-ticker-card,
+.rx-milestone,
+.rx-lens-box,
+.rx-context-banner,
+.rx-context-box {
+  min-width: 0;
+}
+
+.rx-grid-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .rx-split-panel {
@@ -1441,7 +1472,18 @@ select {
 }
 
 @media (max-width: 639px) {
-  .rx-grid-4 {
+  .rx-card,
+.rx-cohort-box,
+.rx-kpi-card,
+.rx-ticker-card,
+.rx-milestone,
+.rx-lens-box,
+.rx-context-banner,
+.rx-context-box {
+  min-width: 0;
+}
+
+.rx-grid-4 {
     grid-template-columns: 1fr;
   }
 

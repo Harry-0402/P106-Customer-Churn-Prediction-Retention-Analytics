@@ -42,7 +42,7 @@ export default function App() {
   useEffect(() => {
     const pageMeta = PAGES[activePage] || PAGES.dashboard;
     document.title = pageMeta.title;
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.scrollTo(0, 0);
   }, [activePage]);
 
   const navigate = (pageId) => {
