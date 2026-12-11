@@ -27,9 +27,9 @@ export default function BusinessContextCard({ onNavigate }) {
           <button
             type="button"
             className="rx-context-btn-light"
-            onClick={() => onNavigate('retention')}
+            onClick={() => onNavigate('company')}
           >
-            View Action Plan
+            Explore Company Profile
           </button>
         </div>
       </div>
