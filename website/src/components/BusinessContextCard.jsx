@@ -144,9 +144,6 @@ export default function BusinessContextCard({ onNavigate }) {
               <button type="button" className="rx-context-btn-light" onClick={() => handleAction('company')}>
                 Company Profile
               </button>
-              <button type="button" className="rx-context-btn-dark" onClick={() => setBriefOpen(false)}>
-                Close
-              </button>
             </div>
           </div>
         </div>
