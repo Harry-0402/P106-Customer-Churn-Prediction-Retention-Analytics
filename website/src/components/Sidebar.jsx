@@ -119,7 +119,7 @@ export default function Sidebar({ activePage, onNavigate, supplyPlan, onSupplyPl
           <div className="rx-brand-mark">SR</div>
           <div className="rx-brand-text">
             <span className="rx-brand-name">SnackRush</span>
-            <span className="rx-brand-sub">RetainX® Analytics</span>
+            <span className="rx-brand-sub">Churn Analytics</span>
           </div>
         </a>
 

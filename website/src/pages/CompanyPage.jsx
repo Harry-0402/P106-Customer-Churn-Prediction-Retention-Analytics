@@ -63,14 +63,14 @@ const TIMELINE_MILESTONES = [
   },
   {
     year: '2026',
-    phase: 'Stabilisation Phase — Data-Driven Intelligence & RetainX®',
+    phase: 'Stabilisation Phase — Data-Driven Intelligence',
     badge: 'Active Horizon',
     highlight: true,
     yearBg: 'var(--risk-low)',
-    desc: 'Transformed decision-making from reactive intuition to predictive machine learning analytics. Deploying RetainX® stabilized customer relationships.',
+    desc: 'Transformed decision-making from reactive intuition to predictive machine learning analytics. Deploying predictive churn models stabilized customer relationships.',
     lenses: [
       { title: 'Sales & Demand', tag: 'Optimized Inventory', pill: 'rx-pill-emerald', text: 'Time-series forecasting aligns production batching with retail replenishment.' },
-      { title: 'Customers & Churn', tag: '80.2% Detection Recall', pill: 'rx-pill-emerald', focus: true, text: 'RetainX® flags high-risk accounts early, protecting ₹4,17,392 in annual revenue.' },
+      { title: 'Customers & Churn', tag: '80.2% Detection Recall', pill: 'rx-pill-emerald', focus: true, text: 'SnackRush flags high-risk accounts early, protecting ₹4,17,392 in annual revenue.' },
       { title: 'Workforce & Operations', tag: 'Workforce Stability', pill: 'rx-pill-emerald', text: 'Optimized shift scheduling and proactive retention planning reduce turnover.' },
     ],
   },
@@ -90,7 +90,7 @@ export default function CompanyPage() {
         <TickerCard label="Founding Year" badge="Heritage" value="2021" valueColor="var(--brand-primary)" subtext="5 Years of market presence" />
         <TickerCard label="Active Account Pool" badge="Network" value="7,043" valueColor="var(--risk-low)" subtext="Retailers & subscribers audited" />
         <TickerCard label="2024 Flagship Launch" badge="Innovation" value="4 Flavours" valueColor="var(--text-primary)" subtext="Healthy Seeds Mix product line" />
-        <TickerCard label="Annual Revenue Protected" badge="Net ROI" value="₹4,17,392" valueColor="var(--brand-primary)" subtext="Safeguarded via RetainX® models" />
+        <TickerCard label="Annual Revenue Protected" badge="Net ROI" value="₹4,17,392" valueColor="var(--brand-primary)" subtext="Safeguarded via SnackRush ML models" />
       </div>
 
       <ChartPanel title="1. Executive Background & Strategic Context" badge="Indian FMCG Sector" badgeVariant="emerald">
@@ -102,7 +102,7 @@ export default function CompanyPage() {
             As SnackRush scaled, losing retail distribution partners and subscription accounts directly put over <strong>₹1,39,130 in monthly subscription revenue at risk</strong> during peak market friction.
           </p>
           <p style={{ margin: 0 }}>
-            To address this challenge, SnackRush commissioned the <strong>RetainX® Customer Retention &amp; Churn Analytics Platform</strong>, continuously monitoring <strong>7,043 commercial subscriber and retail accounts</strong>.
+            To address this challenge, SnackRush commissioned its <strong>Customer Retention &amp; Churn Analytics Platform</strong>, continuously monitoring <strong>7,043 commercial subscriber and retail accounts</strong>.
           </p>
         </div>
       </ChartPanel>

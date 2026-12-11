@@ -45,7 +45,7 @@ export default function BusinessContextCard({ onNavigate }) {
         <div className="rx-context-box">
           <h3>Why This Dashboard Exists</h3>
           <p>
-            Think of RetainX® as an early-warning retention radar. Powered by a <strong>Random Forest model (80.2% churn recall)</strong>, it helps leaders look past headline sales to spot which accounts are likely to leave, uncover the root drivers behind each risk score, and deploy targeted retention playbooks—protecting up to <strong>₹4,17,392/yr</strong> in recurring revenue.
+            Think of SnackRush Analytics as an early-warning retention radar. Powered by a <strong>Random Forest model (80.2% churn recall)</strong>, it helps leaders look past headline sales to spot which accounts are likely to leave, uncover the root drivers behind each risk score, and deploy targeted retention playbooks—protecting up to <strong>₹4,17,392/yr</strong> in recurring revenue.
           </p>
         </div>
       </div>

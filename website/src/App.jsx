@@ -9,13 +9,13 @@ import CustomersPage from './pages/CustomersPage';
 import AboutPage from './pages/AboutPage';
 
 const PAGES = {
-  dashboard: { title: 'RetainX® | Customer Churn Analytics OS', Component: DashboardPage },
-  company: { title: 'Company Profile | SnackRush · RetainX®', Component: CompanyPage },
-  analytics: { title: 'Churn Drivers & Trends | RetainX®', Component: AnalyticsPage },
-  prediction: { title: 'Risk Simulator | RetainX®', Component: PredictionPage },
-  retention: { title: 'Retention Playbook | RetainX®', Component: RetentionPage },
-  customers: { title: 'Customer Explorer | RetainX®', Component: CustomersPage },
-  about: { title: 'Documentation | RetainX®', Component: AboutPage },
+  dashboard: { title: 'SnackRush | Customer Churn Analytics', Component: DashboardPage },
+  company: { title: 'Company Profile | SnackRush', Component: CompanyPage },
+  analytics: { title: 'Churn Drivers & Trends | SnackRush', Component: AnalyticsPage },
+  prediction: { title: 'Risk Simulator | SnackRush', Component: PredictionPage },
+  retention: { title: 'Retention Playbook | SnackRush', Component: RetentionPage },
+  customers: { title: 'Customer Explorer | SnackRush', Component: CustomersPage },
+  about: { title: 'Documentation | SnackRush', Component: AboutPage },
 };
 
 function getPageFromHash() {
